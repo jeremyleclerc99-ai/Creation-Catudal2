@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   BookOpen,
   Calendar,
@@ -48,7 +49,6 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
   const [tutorialFilter, setTutorialFilter] = useState<'all' | 'free' | 'paid'>('all');
 
   const baseRoute = (route.split('#')[0] || '/') as RouteSlug;
-  const isTutorielsSection = route.includes('#tutoriels');
 
   const go = (target: RouteSlug) => {
     onNavigate(target);
@@ -57,194 +57,172 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
     }
   };
 
-  // Sub-navigation inside Boutique ecosystem (/la-boutique/, /boutique/#tutoriels, /club-creatif-stampin-up/, /catalogues-stampinup/)
-  const BoutiqueSubNav = () => (
-    <div className="border-b border-[#E5D4D3] bg-[#E5D4D3]/15">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center gap-2">
-        {[
-          {
-            label: 'Boutique Stampin’ Up!',
-            slug: '/la-boutique/' as RouteSlug,
-            active: (baseRoute === '/la-boutique/' || baseRoute === '/boutique/') && !isTutorielsSection,
-          },
-          {
-            label: 'Tutoriels PDF',
-            slug: '/boutique/#tutoriels' as RouteSlug,
-            active: isTutorielsSection,
-          },
-          {
-            label: 'Club de cartes / Académie',
-            slug: '/club-creatif-stampin-up/' as RouteSlug,
-            active: baseRoute === '/club-creatif-stampin-up/',
-          },
-          {
-            label: 'Catalogues',
-            slug: '/catalogues-stampinup/' as RouteSlug,
-            active: baseRoute === '/catalogues-stampinup/',
-          },
-        ].map((tab) => (
-          <button
-            key={tab.slug}
-            type="button"
-            onClick={() => go(tab.slug)}
-            className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
-              tab.active
-                ? 'bg-[#007580] text-white'
-                : 'bg-[#F8FAFA] text-[#526669] border border-[#DADADA] hover:text-[#1A2B2E]'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-
   const isBoutiqueView =
     baseRoute === '/la-boutique/' ||
-    baseRoute === '/boutique/' ||
-    baseRoute === '/tutoriels/';
+    baseRoute === '/boutique/';
+  const isTutorielsView = baseRoute === '/tutoriels/';
 
   if (
     isBoutiqueView ||
+    isTutorielsView ||
     baseRoute === '/club-creatif-stampin-up/' ||
     baseRoute === '/catalogues-stampinup/'
   ) {
     return (
       <div className="bg-white text-[#1A2B2E]">
-        <BoutiqueSubNav />
-
         {isBoutiqueView && (
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-7 space-y-4">
-                <p className="text-xs font-medium uppercase tracking-wider text-[#007580]">
-                  URL conservée : /la-boutique/
-                </p>
-                <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">
-                  Commander vos produits Stampin’ Up! avec un accompagnement personnalisé.
-                </h1>
-                <p className="text-base text-[#526669] leading-relaxed">
-                  Laissez-vous inspirer par des papiers design, étampes, encres et accessoires parfaitement coordonnés. Besoin d’aide pour choisir vos essentiels ? Je vous guide avec plaisir.
-                </p>
-                <div className="flex flex-wrap gap-3 pt-2">
-                  <a
-                    href="https://www.stampinup.ca/fr/?demoid=2126905"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-white bg-[#007580] hover:bg-[#0095A9] rounded-lg transition-colors"
-                  >
-                    <ShoppingBag className="w-4 h-4" />
-                    Accéder à la boutique officielle
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => go('/catalogues-stampinup/')}
-                    className="px-5 py-3 text-sm font-medium text-[#1A2B2E] border border-[#DADADA] hover:border-[#007580] rounded-lg transition-colors cursor-pointer"
-                  >
-                    Voir les catalogues en vigueur
-                  </button>
-                </div>
-              </div>
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-12 sm:pt-9 sm:pb-16">
+            <header className="max-w-2xl space-y-2 mb-7">
+              <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1A2B2E]">
+                La Boutique
+              </h1>
+              <p className="text-sm sm:text-base text-[#526669] leading-relaxed">
+                Choisis par où commencer : produits officiels Stampin’ Up!, Club de cartes, tutoriels PDF ou catalogues en vigueur.
+              </p>
+            </header>
 
-              <div className="lg:col-span-5 space-y-4">
-                <div className="aspect-[16/9] rounded-2xl overflow-hidden border border-[#DADADA] bg-[#F8FAFA]">
-                  <img
-                    src={SITE_IMAGES.studioShelf}
-                    alt="Atelier de carterie avec encres, cartons et machine de découpe Stampin' Up!"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {/* Carte 1 : Boutique Stampin' Up! (Mise en avant) */}
+              <a
+                href="https://www.stampinup.ca/fr/?demoid=2126905"
+                target="_blank"
+                rel="noreferrer"
+                className="group relative flex flex-col justify-between gap-5 p-6 sm:p-7 rounded-2xl border-2 border-[#007580] bg-gradient-to-br from-[#E5D4D3]/35 via-[#F8FAFA] to-white shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007580]"
+              >
+                <div className="space-y-3.5">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#007580] text-white shrink-0">
+                      <ShoppingBag className="w-5 h-5" />
+                    </span>
+                    <span className="inline-flex items-center px-3 py-1 text-xs font-medium rounded-md bg-[#E5D4D3]/65 text-[#1A2B2E] border border-[#E5D4D3] whitespace-nowrap">
+                      Commander en ligne
+                    </span>
+                  </div>
+                  <div className="space-y-1.5">
+                    <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1A2B2E] group-hover:text-[#007580] transition-colors">
+                      Boutique Stampin’ Up!
+                    </h2>
+                    <p className="text-sm sm:text-[15px] text-[#526669] leading-relaxed">
+                      Papier, étampes, encres et outils officiels livrés directement chez toi.
+                    </p>
+                  </div>
                 </div>
-                <div className="bg-[#E5D4D3]/25 border border-[#E5D4D3] rounded-2xl p-5 space-y-3">
-                  <h2 className="text-sm font-semibold text-[#1A2B2E]">
-                    3 façons de créer avec moi
-                  </h2>
-                <div className="space-y-3">
-                  <button
-                    type="button"
-                    onClick={() => go('/club-creatif-stampin-up/')}
-                    className="w-full text-left bg-white border border-[#DADADA] hover:border-[#007580] rounded-xl p-4 transition-colors cursor-pointer"
-                  >
-                    <p className="text-sm font-semibold text-[#007580]">Club de cartes mensuel</p>
-                    <p className="text-xs text-[#526669] mt-0.5">
-                      Zoom l’avant-dernier mercredi à 19h · Option kit ou virtuel
-                    </p>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => go('/boutique/#tutoriels')}
-                    className="w-full text-left bg-white border border-[#DADADA] hover:border-[#007580] rounded-xl p-4 transition-colors cursor-pointer"
-                  >
-                    <p className="text-sm font-semibold text-[#1A2B2E]">Tutoriels PDF gratuits</p>
-                    <p className="text-xs text-[#526669] mt-0.5">
-                      Fiches techniques téléchargeables étape par étape avec mesures
-                    </p>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => go('/scrapbookeusespassionnees/')}
-                    className="w-full text-left bg-gradient-to-r from-[#E5D4D3]/45 to-[#FAF1D1]/50 border border-[#E5D4D3] hover:border-[#007580] rounded-xl p-4 transition-colors cursor-pointer"
-                  >
-                    <p className="text-sm font-semibold text-[#1A2B2E]">
-                      Économiser 20 % avec l’équipe
-                    </p>
-                    <p className="text-xs text-[#526669] mt-0.5">
-                      Trousse de démarrage à 135 $ (170 $ de produits au choix)
-                    </p>
-                  </button>
+                <div className="pt-1">
+                  <span className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-[#007580] group-hover:bg-[#0095A9] rounded-lg transition-colors whitespace-nowrap">
+                    <span>Magasiner les produits</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </span>
                 </div>
+              </a>
+
+              {/* Carte 2 : Le Club de cartes (Académie créative) */}
+              <a
+                href="#/club-creatif-stampin-up/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  go('/club-creatif-stampin-up/');
+                }}
+                className="group flex flex-col justify-between gap-5 p-6 sm:p-7 rounded-2xl border border-[#E5D4D3] bg-white hover:border-[#007580] hover:bg-[#F8FAFA]/60 hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007580]"
+              >
+                <div className="space-y-3.5">
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#E5D4D3]/40 text-[#007580] shrink-0">
+                    <Calendar className="w-5 h-5" />
+                  </span>
+                  <div className="space-y-1.5">
+                    <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1A2B2E] group-hover:text-[#007580] transition-colors">
+                      Le Club de cartes (Académie créative)
+                    </h2>
+                    <p className="text-sm sm:text-[15px] text-[#526669] leading-relaxed">
+                      Cours mensuels en direct, 5 ans d&apos;archives et kits livrés à la maison.
+                    </p>
+                  </div>
                 </div>
-              </div>
+                <div className="pt-1">
+                  <span className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#007580] bg-[#F8FAFA] border border-[#DADADA] group-hover:border-[#007580] group-hover:bg-[#007580] group-hover:text-white rounded-lg transition-colors whitespace-nowrap">
+                    <span>Découvrir le Club</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </a>
+
+              {/* Carte 3 : Tutoriels PDF (Gratuits & Payants) */}
+              <a
+                href="#/tutoriels/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  go('/tutoriels/');
+                }}
+                className="group flex flex-col justify-between gap-5 p-6 sm:p-7 rounded-2xl border border-[#E5D4D3] bg-white hover:border-[#007580] hover:bg-[#F8FAFA]/60 hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007580]"
+              >
+                <div className="space-y-3.5">
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#E5D4D3]/40 text-[#007580] shrink-0">
+                    <FileDown className="w-5 h-5" />
+                  </span>
+                  <div className="space-y-1.5">
+                    <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1A2B2E] group-hover:text-[#007580] transition-colors">
+                      Tutoriels PDF (Gratuits &amp; Payants)
+                    </h2>
+                    <p className="text-sm sm:text-[15px] text-[#526669] leading-relaxed">
+                      Pas-à-pas détaillés à télécharger pour créer à ton rythme.
+                    </p>
+                  </div>
+                </div>
+                <div className="pt-1">
+                  <span className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#007580] bg-[#F8FAFA] border border-[#DADADA] group-hover:border-[#007580] group-hover:bg-[#007580] group-hover:text-white rounded-lg transition-colors whitespace-nowrap">
+                    <span>Voir les tutoriels</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </a>
+
+              {/* Carte 4 : Catalogues Stampin' Up! */}
+              <a
+                href="#/catalogues-stampinup/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  go('/catalogues-stampinup/');
+                }}
+                className="group flex flex-col justify-between gap-5 p-6 sm:p-7 rounded-2xl border border-[#E5D4D3] bg-white hover:border-[#007580] hover:bg-[#F8FAFA]/60 hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007580]"
+              >
+                <div className="space-y-3.5">
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#E5D4D3]/40 text-[#007580] shrink-0">
+                    <BookOpen className="w-5 h-5" />
+                  </span>
+                  <div className="space-y-1.5">
+                    <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1A2B2E] group-hover:text-[#007580] transition-colors">
+                      Catalogues Stampin’ Up!
+                    </h2>
+                    <p className="text-sm sm:text-[15px] text-[#526669] leading-relaxed">
+                      Feuillette les catalogues en ligne ou commande ta copie papier.
+                    </p>
+                  </div>
+                </div>
+                <div className="pt-1">
+                  <span className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#007580] bg-[#F8FAFA] border border-[#DADADA] group-hover:border-[#007580] group-hover:bg-[#007580] group-hover:text-white rounded-lg transition-colors whitespace-nowrap">
+                    <span>Consulter les catalogues</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </a>
             </div>
+          </div>
+        )}
 
-            {/* Académie créative / Club de cartes section matching original Boutique page */}
-            <div className="bg-gradient-to-br from-[#E5D4D3]/35 via-[#F8FAFA] to-white border border-[#E5D4D3] rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-5">
-                <div className="max-w-sm mx-auto rounded-xl overflow-hidden border border-[#DADADA] bg-white">
-                  <img
-                    src={SITE_IMAGES.academieClubPoster}
-                    alt="Académie Créative - Club de cartes l'avant-dernier mercredi de chaque mois à 19h en Zoom"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-auto object-contain"
-                  />
-                </div>
-              </div>
-              <div className="lg:col-span-7 space-y-4">
-                <p className="text-xs font-medium uppercase tracking-wider text-[#007580]">
-                  Apprendre avec moi
-                </p>
-                <h2 className="text-2xl sm:text-3xl font-semibold text-[#1A2B2E]">
-                  L’Académie créative et le Club de cartes
-                </h2>
-                <p className="text-sm sm:text-base text-[#526669] leading-relaxed">
-                  J’ai créé l’<strong>Académie créative</strong>, une bibliothèque de contenu pour vous inspirer, apprendre de nouvelles techniques et prendre plaisir à créer ! Depuis juin 2021, mon <strong>Club de cartes</strong> mensuel vous propose une nouvelle classe chaque mois, avec ou sans matériel.
-                </p>
-                <p className="text-sm font-medium text-[#1A2B2E]">
-                  Fini les pannes d’inspiration ! Vous aurez toujours de nouvelles idées à explorer à votre rythme.
-                </p>
-                <div className="pt-1 flex flex-wrap gap-3">
-                  <button
-                    type="button"
-                    onClick={() => go('/club-creatif-stampin-up/')}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-[#007580] hover:bg-[#0095A9] rounded-lg transition-colors cursor-pointer"
-                  >
-                    Découvrir le Club de cartes
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => go('/boutique/#tutoriels')}
-                    className="px-4 py-2.5 text-sm font-medium text-[#1A2B2E] bg-white border border-[#DADADA] hover:border-[#007580] rounded-lg transition-colors cursor-pointer"
-                  >
-                    Voir les tutoriels PDF gratuits
-                  </button>
-                </div>
-              </div>
-            </div>
+        {isTutorielsView && (
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+            <a
+              href="#/la-boutique/"
+              onClick={(e) => {
+                e.preventDefault();
+                go('/la-boutique/');
+              }}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#526669] hover:text-[#007580] transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Retour à la Boutique
+            </a>
 
-            {/* Section dédiée : Tutoriels PDF à télécharger (/boutique/#tutoriels) */}
+            {/* Page dédiée : Tutoriels PDF à télécharger (/tutoriels/) */}
             {(() => {
               const filteredTutorials = TUTORIALS.filter((tut) => {
                 if (tutorialFilter === 'free') return !tut.isPaid;
@@ -253,18 +231,15 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
               });
 
               return (
-                <section
-                  id="tutoriels"
-                  className="pt-10 border-t border-[#DADADA] space-y-6 scroll-mt-24"
-                >
+                <section id="tutoriels" className="space-y-6">
                   <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div className="max-w-2xl space-y-2">
                       <p className="text-xs font-medium uppercase tracking-wider text-[#007580]">
                         Fiches techniques PDF · Étape par étape
                       </p>
-                      <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1A2B2E]">
+                      <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1A2B2E]">
                         Tutoriels PDF à télécharger
-                      </h2>
+                      </h1>
                       <p className="text-sm sm:text-base text-[#526669] leading-relaxed">
                         Retrouvez mes fiches techniques imprimables avec schémas de coupe, mesures précises et consignes d’assemblage — tutoriels gratuits et collections exclusives.
                       </p>
@@ -427,11 +402,22 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
         )}
 
         {baseRoute === '/club-creatif-stampin-up/' && (
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-12">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-10">
+            <a
+              href="#/la-boutique/"
+              onClick={(e) => {
+                e.preventDefault();
+                go('/la-boutique/');
+              }}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#526669] hover:text-[#007580] transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Retour à la Boutique
+            </a>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-4">
                 <p className="text-xs font-medium uppercase tracking-wider text-[#007580]">
-                  URL conservée : /club-creatif-stampin-up/
+                  Club de cartes · Académie créative
                 </p>
                 <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">
                   L’Académie créative & le Club de cartes mensuel
@@ -581,10 +567,21 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
         )}
 
         {baseRoute === '/catalogues-stampinup/' && (
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+            <a
+              href="#/la-boutique/"
+              onClick={(e) => {
+                e.preventDefault();
+                go('/la-boutique/');
+              }}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#526669] hover:text-[#007580] transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Retour à la Boutique
+            </a>
             <div className="max-w-2xl space-y-3">
               <p className="text-xs font-medium uppercase tracking-wider text-[#007580]">
-                URL conservée : /catalogues-stampinup/
+                Catalogues Stampin’ Up!
               </p>
               <h1 className="text-3xl font-semibold">Catalogue Stampin’ Up! en vigueur</h1>
               <p className="text-base text-[#526669]">

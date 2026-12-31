@@ -13,6 +13,7 @@ import type { RouteSlug } from './data/siteArchitecture';
 const CORE_PAGE_ROUTES = new Set<string>([
   '/la-boutique/',
   '/boutique/',
+  '/tutoriels/',
   '/club-creatif-stampin-up/',
   '/catalogues-stampinup/',
   '/scrapbookeusespassionnees/',
@@ -48,6 +49,13 @@ function getBasePathname(): string {
   return prefix ? `${prefix}/` : '/';
 }
 
+const LEGACY_WP_REDIRECTS: Record<string, RouteSlug> = {
+  service: '/la-boutique/',
+  'a-propos-de-moi': '/a-propos/',
+  home: '/',
+  appointment: '/contact/',
+};
+
 function normalizeRoutePath(input: string): RouteSlug {
   const trimmed = input.trim();
   if (!trimmed || trimmed === '/' || trimmed === '#/' || trimmed === '#') return '/';
@@ -56,33 +64,46 @@ function normalizeRoutePath(input: string): RouteSlug {
   const [rawPath, rawHash] = withoutLeadingHash.split('#');
   const strippedPath = stripBasePrefix(rawPath);
   const withoutSlashes = strippedPath.replace(/^\/+|\/+$/g, '');
+  const lowerSlug = withoutSlashes.toLowerCase();
 
-  if (withoutSlashes.toLowerCase() === 'index.html') {
+  if (lowerSlug === 'index.html') {
     return rawHash ? (`/#${rawHash}` as RouteSlug) : '/';
   }
 
-  if (withoutSlashes.toLowerCase() === 'tutoriels') {
-    return '/boutique/#tutoriels';
+  if (
+    (lowerSlug === 'boutique' || lowerSlug === 'la-boutique') &&
+    rawHash?.toLowerCase() === 'tutoriels'
+  ) {
+    return '/tutoriels/';
+  }
+
+  if (LEGACY_WP_REDIRECTS[lowerSlug]) {
+    return LEGACY_WP_REDIRECTS[lowerSlug];
   }
 
   const basePath = withoutSlashes ? `/${withoutSlashes}/` : '/';
   return (rawHash ? `${basePath}#${rawHash}` : basePath) as RouteSlug;
 }
 
-function readRouteFromWindow(): { route: RouteSlug; wasLegacyTutoriels: boolean } {
-  if (typeof window === 'undefined') return { route: '/', wasLegacyTutoriels: false };
+function readRouteFromWindow(): { route: RouteSlug; wasLegacyRedirect: boolean } {
+  if (typeof window === 'undefined') return { route: '/', wasLegacyRedirect: false };
   const hash = window.location.hash || '';
   if (hash.startsWith('#/')) {
     const rawHashRoute = hash.slice(1);
-    const wasLegacyTutoriels =
-      rawHashRoute.split('#')[0].replace(/^\/+|\/+$/g, '').toLowerCase() === 'tutoriels';
-    return { route: normalizeRoutePath(rawHashRoute), wasLegacyTutoriels };
+    const [rawPathPart, rawAnchor] = rawHashRoute.split('#');
+    const slug = rawPathPart.replace(/^\/+|\/+$/g, '').toLowerCase();
+    const isBoutiqueTutorielsAnchor =
+      (slug === 'boutique' || slug === 'la-boutique') && rawAnchor?.toLowerCase() === 'tutoriels';
+    const wasLegacyRedirect = Boolean(LEGACY_WP_REDIRECTS[slug]) || isBoutiqueTutorielsAnchor;
+    return { route: normalizeRoutePath(rawHashRoute), wasLegacyRedirect };
   }
   const strippedPath = stripBasePrefix(window.location.pathname);
-  const wasLegacyTutoriels =
-    strippedPath.replace(/^\/+|\/+$/g, '').toLowerCase() === 'tutoriels';
+  const slug = strippedPath.replace(/^\/+|\/+$/g, '').toLowerCase();
+  const isBoutiqueTutorielsAnchor =
+    (slug === 'boutique' || slug === 'la-boutique') && hash.toLowerCase() === '#tutoriels';
+  const wasLegacyRedirect = Boolean(LEGACY_WP_REDIRECTS[slug]) || isBoutiqueTutorielsAnchor;
   const raw = `${strippedPath}${hash}`;
-  return { route: normalizeRoutePath(raw), wasLegacyTutoriels };
+  return { route: normalizeRoutePath(raw), wasLegacyRedirect };
 }
 
 function toHashBrowserUrl(route: RouteSlug): string {
@@ -91,10 +112,10 @@ function toHashBrowserUrl(route: RouteSlug): string {
 }
 
 function getInitialRoute(): RouteSlug {
-  const { route, wasLegacyTutoriels } = readRouteFromWindow();
-  if (typeof window !== 'undefined' && wasLegacyTutoriels) {
+  const { route, wasLegacyRedirect } = readRouteFromWindow();
+  if (typeof window !== 'undefined' && wasLegacyRedirect) {
     try {
-      window.history.replaceState({}, '', toHashBrowserUrl('/boutique/#tutoriels'));
+      window.history.replaceState({}, '', toHashBrowserUrl(route));
     } catch {
       // Ignore history errors in restricted frames
     }
@@ -108,10 +129,10 @@ export default function App() {
 
   useEffect(() => {
     const syncFromLocation = () => {
-      const { route, wasLegacyTutoriels } = readRouteFromWindow();
-      if (wasLegacyTutoriels) {
+      const { route, wasLegacyRedirect } = readRouteFromWindow();
+      if (wasLegacyRedirect) {
         try {
-          window.history.replaceState({}, '', toHashBrowserUrl('/boutique/#tutoriels'));
+          window.history.replaceState({}, '', toHashBrowserUrl(route));
         } catch {
           // Ignore
         }
@@ -254,7 +275,7 @@ export default function App() {
                   </option>
                 )}
                 <option className="text-[#1A2B2E]" value="/la-boutique/">https://creationcatudal.com/la-boutique/</option>
-                <option className="text-[#1A2B2E]" value="/boutique/#tutoriels">https://creationcatudal.com/boutique/#tutoriels</option>
+                <option className="text-[#1A2B2E]" value="/tutoriels/">https://creationcatudal.com/tutoriels/</option>
                 <option className="text-[#1A2B2E]" value="/club-creatif-stampin-up/">
                   https://creationcatudal.com/club-creatif-stampin-up/
                 </option>
