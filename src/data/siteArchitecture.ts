@@ -229,6 +229,7 @@ export const SITE_IMAGES = {
   academieCard: withBase('/assets/aistudio/Carte-Academie-creative_fcc8b4c7.png'),
   clubOctober2026: withBase('/assets/aistudio/10-2026_96caad62.png'),
   clubNovember2026: withBase('/assets/aistudio/11-2026_304fd1a6.png'),
+  clubJanuary2027: withBase('/assets/aistudio/01-2027_2a31558d.png'),
   cardClubKit: withBase('/assets/aistudio/20220903_141141-scaled_443c4516.jpg'),
   murmureDesBois: withBase('/assets/aistudio/111633271_3ba5c5a3.jpg'),
   oneSheetWonderPlan: withBase('/assets/aistudio/One-Sheet-Wonder_1482883c.png'),

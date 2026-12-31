@@ -507,7 +507,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
                 <ul className="space-y-2.5 text-sm text-[#1A2B2E]">
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-[#007580] shrink-0 mt-0.5" />
-                    <span>Fiches de mesures (pouces et cm) et plans de coupe PDF téléchargeables</span>
+                    <span>Fiches avec mesures en pouces et les étapes à suivre pas à pas, PDF téléchargeables</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-[#007580] shrink-0 mt-0.5" />
@@ -528,7 +528,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
               </div>
             </div>
 
-            {/* Éditions mensuelles récentes & Cours to go */}
+            {/* Éditions mensuelles récentes */}
             <div className="space-y-6 pt-2">
               <div className="space-y-1">
                 <p className="text-xs font-medium uppercase tracking-wider text-[#007580]">
@@ -538,7 +538,19 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
                   Thématiques récentes en images
                 </h2>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <figure className="bg-[#F8FAFA] border border-[#DADADA] rounded-2xl overflow-hidden">
+                  <img
+                    src={SITE_IMAGES.clubJanuary2027}
+                    alt="Club de cartes Janvier 2027 - Collage peint le mercredi 20 janvier à 19h en Zoom"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-auto object-contain bg-white"
+                  />
+                  <figcaption className="p-4 border-t border-[#DADADA]">
+                    <p className="text-sm font-semibold text-[#1A2B2E]">Janvier 2027 · Collage peint</p>
+                    <p className="text-xs text-[#526669]">Mercredi 20 janvier à 19h en Zoom · Disponible en replay sur l’Académie créative</p>
+                  </figcaption>
+                </figure>
                 <figure className="bg-[#F8FAFA] border border-[#DADADA] rounded-2xl overflow-hidden">
                   <img
                     src={SITE_IMAGES.clubNovember2026}
@@ -563,29 +575,6 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
                     <p className="text-xs text-[#526669]">Mercredi 21 octobre à 19h en Zoom · Disponible en replay</p>
                   </figcaption>
                 </figure>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
-                {[
-                  { src: SITE_IMAGES.coursToGoMoments, title: 'Cours to go · Moments lumineux' },
-                  { src: SITE_IMAGES.coursToGoJul2022, title: 'Cours to go · Juillet 2022' },
-                  { src: SITE_IMAGES.coursToGoFeb2022, title: 'Cours to go · Février 2022' },
-                  { src: SITE_IMAGES.coursToGoAug2021, title: 'Cours to go · Août 2021' },
-                ].map((edition) => (
-                  <figure key={edition.title} className="bg-white border border-[#DADADA] rounded-xl overflow-hidden">
-                    <div className="aspect-square bg-[#F8FAFA] overflow-hidden">
-                      <img
-                        src={edition.src}
-                        alt={edition.title}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <figcaption className="px-3.5 py-2.5 text-xs font-medium text-[#1A2B2E] border-t border-[#DADADA]">
-                      {edition.title}
-                    </figcaption>
-                  </figure>
-                ))}
               </div>
             </div>
           </div>
