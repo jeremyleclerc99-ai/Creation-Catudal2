@@ -3,6 +3,7 @@
 @theme {
   --font-display: "Outfit", system-ui, -apple-system, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-script: "Sacramento", cursive;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-brand-teal: #007580;
@@ -29,6 +30,10 @@
     font-family: var(--font-display);
     text-wrap: balance;
   }
+}
+
+.font-script {
+  font-family: var(--font-script);
 }
 
 .tabular-nums {

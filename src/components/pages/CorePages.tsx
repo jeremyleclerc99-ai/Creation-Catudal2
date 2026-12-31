@@ -5,13 +5,17 @@ import {
   BookOpen,
   Calendar,
   Check,
+  Clock,
   ExternalLink,
   FileDown,
+  Gift,
   Mail,
+  Package,
   Phone,
   ShoppingBag,
   Sparkles,
   Users,
+  Video,
 } from 'lucide-react';
 import rawTutorialsData from '../../data/tutorials.json';
 import { SITE_IMAGES, withBase, type RouteSlug } from '../../data/siteArchitecture';
@@ -47,6 +51,65 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
   const [contactSent, setContactSent] = useState(false);
   const [contactError, setContactError] = useState('');
   const [tutorialFilter, setTutorialFilter] = useState<'all' | 'free' | 'paid'>('all');
+  const [selectedVirtualPlan, setSelectedVirtualPlan] = useState<'monthly' | 'quarterly' | 'semiannual'>('monthly');
+  const [selectedKitPlan, setSelectedKitPlan] = useState<'postage' | 'gatineau'>('postage');
+
+  const VIRTUAL_PLANS = [
+    {
+      id: 'monthly' as const,
+      price: '25 $',
+      cadence: '/ mois',
+      label: 'Forfait mensuel',
+      note: 'Souple et accessible pour commencer',
+      compareAt: '',
+      savingsBadge: '',
+      checkoutUrl: 'https://checkout.teachable.com/secure/941763/checkout/order_z0htrjw0',
+    },
+    {
+      id: 'quarterly' as const,
+      price: '65 $',
+      cadence: '/ 3 mois',
+      label: 'Plan 3 mois',
+      note: 'Revient à 21,67 $ / mois',
+      compareAt: '75 $',
+      savingsBadge: '10 $ de rabais',
+      checkoutUrl: 'https://checkout.teachable.com/secure/941763/checkout/order_qhg45msv',
+    },
+    {
+      id: 'semiannual' as const,
+      price: '125 $',
+      cadence: '/ 6 mois',
+      label: 'Plan 6 mois',
+      note: 'Revient à 20,83 $ / mois',
+      compareAt: '150 $',
+      savingsBadge: '1 mois gratuit',
+      checkoutUrl: 'https://checkout.teachable.com/secure/941763/checkout/order_0yhhq6dd',
+    },
+  ];
+
+  const KIT_PLANS = [
+    {
+      id: 'postage' as const,
+      price: '62 $',
+      cadence: '/ mois',
+      label: 'Avec kit · Livré chez toi',
+      note: 'Frais de poste inclus partout au Canada',
+      checkoutUrl: 'https://checkout.teachable.com/secure/941763/checkout/order_d7nbbl69',
+    },
+    {
+      id: 'gatineau' as const,
+      price: '55 $',
+      cadence: '/ mois',
+      label: 'Avec kit · Cueillette à Gatineau',
+      note: 'Sans frais de poste (ramassage local)',
+      checkoutUrl: 'https://checkout.teachable.com/secure/941763/checkout/order_vp41cmwp',
+    },
+  ];
+
+  const activeVirtualPlan =
+    VIRTUAL_PLANS.find((p) => p.id === selectedVirtualPlan) || VIRTUAL_PLANS[0];
+  const activeKitPlan =
+    KIT_PLANS.find((p) => p.id === selectedKitPlan) || KIT_PLANS[0];
 
   const baseRoute = (route.split('#')[0] || '/') as RouteSlug;
 
@@ -73,7 +136,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
         {isBoutiqueView && (
           <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-12 sm:pt-9 sm:pb-16">
             <header className="max-w-2xl space-y-2 mb-7">
-              <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1A2B2E]">
+              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#007580]">
                 La Boutique
               </h1>
               <p className="text-sm sm:text-base text-[#526669] leading-relaxed">
@@ -87,19 +150,19 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
                 href="https://www.stampinup.ca/fr/?demoid=2126905"
                 target="_blank"
                 rel="noreferrer"
-                className="group relative flex flex-col justify-between gap-5 p-6 sm:p-7 rounded-2xl border-2 border-[#007580] bg-gradient-to-br from-[#E5D4D3]/35 via-[#F8FAFA] to-white shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007580]"
+                className="group relative flex flex-col justify-between gap-5 p-6 sm:p-7 rounded-2xl border-2 border-[#007580] bg-gradient-to-br from-[#E5D4D3]/45 via-[#FAF1D1]/30 to-white shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007580]"
               >
                 <div className="space-y-3.5">
                   <div className="flex items-center justify-between gap-3">
                     <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#007580] text-white shrink-0">
                       <ShoppingBag className="w-5 h-5" />
                     </span>
-                    <span className="inline-flex items-center px-3 py-1 text-xs font-medium rounded-md bg-[#E5D4D3]/65 text-[#1A2B2E] border border-[#E5D4D3] whitespace-nowrap">
+                    <span className="inline-flex items-center px-3 py-1 text-xs font-semibold rounded-md bg-[#FAF1D1] text-[#007580] border border-[#E3B9B3] whitespace-nowrap">
                       Commander en ligne
                     </span>
                   </div>
                   <div className="space-y-1.5">
-                    <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1A2B2E] group-hover:text-[#007580] transition-colors">
+                    <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#007580] group-hover:text-[#0095A9] transition-colors">
                       Boutique Stampin’ Up!
                     </h2>
                     <p className="text-sm sm:text-[15px] text-[#526669] leading-relaxed">
@@ -402,167 +465,656 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
         )}
 
         {baseRoute === '/club-creatif-stampin-up/' && (
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-10">
-            <a
-              href="#/la-boutique/"
-              onClick={(e) => {
-                e.preventDefault();
-                go('/la-boutique/');
-              }}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#526669] hover:text-[#007580] transition-colors"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              Retour à la Boutique
-            </a>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-7 space-y-4">
-                <p className="text-xs font-medium uppercase tracking-wider text-[#007580]">
-                  Club de cartes · Académie créative
-                </p>
-                <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">
-                  L’Académie créative & le Club de cartes mensuel
-                </h1>
-                <p className="text-base text-[#526669] leading-relaxed">
-                  Depuis juin 2021, je propose une nouvelle classe chaque mois avec tutoriels pas-à-pas. Fini les pannes d’inspiration : choisissez la formule adaptée à votre rythme et profitez des rencontres Zoom l’avant-dernier mercredi de chaque mois à 19h.
-                </p>
-                <div className="rounded-xl overflow-hidden border border-[#DADADA] bg-white">
-                  <img
-                    src={SITE_IMAGES.academieClubBanner}
-                    alt="Inclus dans le kit mensuel du Club de cartes : papier design, matériel pré-coupé pour 6 cartes, cours Zoom et cadeau aux 6 mois"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-auto object-contain"
-                  />
-                </div>
-              </div>
-              <div className="lg:col-span-5">
-                <div className="max-w-sm mx-auto rounded-2xl overflow-hidden border border-[#DADADA] bg-[#F8FAFA]">
-                  <img
-                    src={SITE_IMAGES.academieClubPoster}
-                    alt="Affiche officielle Club de cartes Académie Créative"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-auto object-contain"
-                  />
-                </div>
-              </div>
-            </div>
+          <div className="bg-white text-[#1A2B2E]">
+            {/* 1. HERO — Palette officielle Sarcelle #007580 -> Turquoise #0095A9 + motifs étoiles & vagues */}
+            <section className="relative overflow-hidden bg-gradient-to-br from-[#007580] via-[#007580] to-[#0095A9] text-white border-b-4 border-[#E3B9B3]">
+              {/* Motifs subtils tirés de la charte graphique (étoiles 4 branches + vagues) */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 360 220"
+                fill="none"
+                className="pointer-events-none absolute right-0 top-0 h-full w-auto opacity-25 hidden sm:block"
+              >
+                {/* 4-point stars */}
+                <path d="M230 34 L233 43 L242 46 L233 49 L230 58 L227 49 L218 46 L227 43 Z" fill="#FAF1D1" />
+                <path d="M286 54 L288 60 L294 62 L288 64 L286 70 L284 64 L278 62 L284 60 Z" fill="#E3B9B3" />
+                <path d="M196 76 L198 81 L203 83 L198 85 L196 90 L194 85 L189 83 L194 81 Z" fill="#E5D4D3" />
+                <path d="M318 100 L321 108 L329 111 L321 114 L318 122 L315 114 L307 111 L315 108 Z" fill="#FAF1D1" />
+                {/* 4 flowing coastal waves */}
+                <path d="M120 155 C175 155, 210 115, 265 115 C300 115, 330 130, 360 122" stroke="#FAF1D1" strokeWidth="1.5" strokeLinecap="round" />
+                <path d="M135 167 C190 167, 225 127, 280 127 C315 127, 338 140, 360 134" stroke="#E3B9B3" strokeWidth="1.5" strokeLinecap="round" />
+                <path d="M150 179 C205 179, 240 139, 295 139 C325 139, 345 150, 360 146" stroke="#AFC6B7" strokeWidth="1.5" strokeLinecap="round" />
+                <path d="M165 191 C220 191, 255 151, 310 151 C335 151, 350 160, 360 158" stroke="#E5D4D3" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-white border border-[#DADADA] rounded-2xl p-7 space-y-5">
-                <div className="space-y-1">
-                  <p className="text-xs font-medium uppercase tracking-wider text-[#007580]">
-                    Formule 1 · Clé en main
-                  </p>
-                  <h2 className="text-2xl font-semibold">Option avec Kit postal</h2>
-                  <p className="text-sm text-[#526669]">
-                    Idéal si vous voulez recevoir tout le papier préparé directement chez vous.
-                  </p>
-                </div>
-                <ul className="space-y-2.5 text-sm text-[#1A2B2E]">
-                  <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#007580] shrink-0 mt-0.5" />
-                    <span>Papiers coupés, rubans et embellissements livrés par la poste (6 cartes)</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#007580] shrink-0 mt-0.5" />
-                    <span>Rencontre Zoom en direct l’avant-dernier mercredi à 19h</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#007580] shrink-0 mt-0.5" />
-                    <span>Accès complet aux rediffusions, fiches PDF et cadeau aux 6 mois consécutifs</span>
-                  </li>
-                </ul>
-                <button
-                  type="button"
-                  onClick={() => go('/contact/')}
-                  className="w-full py-3 text-sm font-medium text-white bg-[#007580] hover:bg-[#0095A9] rounded-lg transition-colors cursor-pointer"
+              <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-14 sm:pt-9 sm:pb-16 space-y-7">
+                <a
+                  href="#/la-boutique/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    go('/la-boutique/');
+                  }}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#FAF1D1] hover:text-white transition-colors"
                 >
-                  Réserver ma place avec Kit
-                </button>
-              </div>
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Retour à la Boutique
+                </a>
 
-              <div className="bg-[#F8FAFA] border border-[#DADADA] rounded-2xl p-7 space-y-5">
-                <div className="space-y-1">
-                  <p className="text-xs font-medium uppercase tracking-wider text-[#526669]">
-                    Formule 2 · 100 % en ligne
+                <div className="max-w-3xl space-y-5">
+                  <p className="inline-flex items-center gap-2 px-3.5 py-1 rounded-md bg-[#FAF1D1] text-xs font-semibold uppercase tracking-wider text-[#007580]">
+                    <span>Club de cartes · Académie créative</span>
                   </p>
-                  <h2 className="text-2xl font-semibold">Option Virtuelle</h2>
-                  <p className="text-sm text-[#526669]">
-                    Parfait si vous possédez déjà votre matériel ou habitez à l’étranger.
+                  <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight leading-[1.15] text-white">
+                    Créez trois magnifiques cartes chaque mois{' '}
+                    <span className="text-[#FAF1D1]">même si tu as peu de temps!</span>
+                  </h1>
+                  <p className="text-base sm:text-lg text-white/90 leading-relaxed">
+                    Rejoins le Club de cartes et débloque immédiatement{' '}
+                    <strong className="font-semibold text-[#FAF1D1]">5 ans d&apos;archives</strong>{' '}
+                    (des dizaines de classes et de vidéos techniques) dès ton inscription — en plus d&apos;un nouveau cours en direct et de projets exclusifs chaque mois.
                   </p>
+                  <div className="pt-2 flex flex-wrap items-center gap-4">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const el = document.getElementById('forfaits');
+                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }}
+                      className="inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-[#007580] bg-[#FAF1D1] hover:bg-white rounded-xl transition-colors cursor-pointer whitespace-nowrap shadow-xs"
+                    >
+                      <span>Choisir mon forfait</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                    <span className="text-xs sm:text-sm font-medium text-[#E5D4D3]">
+                      Accès immédiat · Sans engagement
+                    </span>
+                  </div>
                 </div>
-                <ul className="space-y-2.5 text-sm text-[#1A2B2E]">
-                  <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#007580] shrink-0 mt-0.5" />
-                    <span>Fiches avec mesures en pouces et les étapes à suivre pas à pas, PDF téléchargeables</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#007580] shrink-0 mt-0.5" />
-                    <span>Atelier en direct sur Zoom + bibliothèque vidéo illimitée</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#007580] shrink-0 mt-0.5" />
-                    <span>Défis créatifs et entraide dans le groupe privé</span>
-                  </li>
-                </ul>
-                <button
-                  type="button"
-                  onClick={() => go('/contact/')}
-                  className="w-full py-3 text-sm font-medium text-[#1A2B2E] bg-white border border-[#DADADA] hover:border-[#007580] rounded-lg transition-colors cursor-pointer"
-                >
-                  Rejoindre l’option Virtuelle
-                </button>
               </div>
-            </div>
+            </section>
 
-            {/* Éditions mensuelles récentes */}
-            <div className="space-y-6 pt-2">
-              <div className="space-y-1">
-                <p className="text-xs font-medium uppercase tracking-wider text-[#007580]">
-                  Calendrier du Club de cartes
+            {/* 2. QU'EST-CE QUE LE CLUB DE CARTES ? */}
+            <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-10">
+              <div className="max-w-3xl space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#0095A9]">
+                  Un rendez-vous créatif chaque mois
                 </p>
-                <h2 className="text-2xl font-semibold text-[#1A2B2E]">
-                  Thématiques récentes en images
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#007580]">
+                  Qu&apos;est-ce que le club de cartes?
                 </h2>
+                <p className="text-base text-[#526669] leading-relaxed">
+                  Le club de carte, c&apos;est un rendez-vous mensuel pour découvrir et développer ta créativité dans une ambiance chaleureuse et bien plus encore!
+                </p>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <figure className="bg-[#F8FAFA] border border-[#DADADA] rounded-2xl overflow-hidden">
-                  <img
-                    src={SITE_IMAGES.clubJanuary2027}
-                    alt="Club de cartes Janvier 2027 - Collage peint le mercredi 20 janvier à 19h en Zoom"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-auto object-contain bg-white"
-                  />
-                  <figcaption className="p-4 border-t border-[#DADADA]">
-                    <p className="text-sm font-semibold text-[#1A2B2E]">Janvier 2027 · Collage peint</p>
-                    <p className="text-xs text-[#526669]">Mercredi 20 janvier à 19h en Zoom · Disponible en replay sur l’Académie créative</p>
-                  </figcaption>
-                </figure>
-                <figure className="bg-[#F8FAFA] border border-[#DADADA] rounded-2xl overflow-hidden">
-                  <img
-                    src={SITE_IMAGES.clubNovember2026}
-                    alt="Club de cartes Novembre 2026 - Noël éternel le mercredi 18 novembre à 19h en Zoom"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-auto object-contain bg-white"
-                  />
-                  <figcaption className="p-4 border-t border-[#DADADA]">
-                    <p className="text-sm font-semibold text-[#1A2B2E]">Novembre 2026 · Noël éternel</p>
-                    <p className="text-xs text-[#526669]">Mercredi 18 novembre à 19h en Zoom · Disponible en replay</p>
-                  </figcaption>
-                </figure>
-                <figure className="bg-[#F8FAFA] border border-[#DADADA] rounded-2xl overflow-hidden">
-                  <img
-                    src={SITE_IMAGES.clubOctober2026}
-                    alt="Club de cartes Octobre 2026 - Joli petit Noël le mercredi 21 octobre à 19h en Zoom"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-auto object-contain bg-white"
-                  />
-                  <figcaption className="p-4 border-t border-[#DADADA]">
-                    <p className="text-sm font-semibold text-[#1A2B2E]">Octobre 2026 · Joli petit Noël</p>
-                    <p className="text-xs text-[#526669]">Mercredi 21 octobre à 19h en Zoom · Disponible en replay</p>
-                  </figcaption>
-                </figure>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Carte Rose Pâle / Poudré (#E5D4D3 + #E3B9B3) */}
+                <div className="bg-[#E5D4D3]/45 border border-[#E3B9B3] rounded-2xl p-6 sm:p-7 space-y-4">
+                  <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#007580] text-white">
+                    <Video className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-lg font-bold text-[#007580]">
+                    Quand tu fais partie du club, tu as accès en tout temps à :
+                  </h3>
+                  <ul className="space-y-3 text-sm sm:text-[15px] text-[#1A2B2E]">
+                    <li className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-[#007580] shrink-0 mt-1" />
+                      <span>Une bibliothèque de vidéos techniques</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-[#007580] shrink-0 mt-1" />
+                      <span>5 ans de classes mensuelles</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-[#007580] shrink-0 mt-1" />
+                      <span>Des tonnes de pliages originaux, des trucs et astuces</span>
+                    </li>
+                  </ul>
+                </div>
+
+                {/* Carte Sauge Pastel (#AFC6B7 + #8EA095) */}
+                <div className="bg-[#AFC6B7]/30 border border-[#8EA095]/50 rounded-2xl p-6 sm:p-7 space-y-4">
+                  <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#0095A9] text-white">
+                    <Calendar className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-lg font-bold text-[#007580]">
+                    Et chaque mois du nouveau contenu s&apos;ajoute :
+                  </h3>
+                  <ul className="space-y-3 text-sm sm:text-[15px] text-[#1A2B2E]">
+                    <li className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-[#0095A9] shrink-0 mt-1" />
+                      <span>Classe de cartes (vidéo zoom + pdf)</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-[#0095A9] shrink-0 mt-1" />
+                      <span>Kit de cartes pour la classe (disponible dans l&apos;option avec kit)</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-[#0095A9] shrink-0 mt-1" />
+                      <span>Soirée créative libre (zoom en direct, non enregistrée)</span>
+                    </li>
+                  </ul>
+                </div>
               </div>
-            </div>
+
+              {/* Bandeau Sable Doux (#FAF1D1 + #007580, exact duo de la charte) */}
+              <div className="rounded-2xl bg-[#FAF1D1] border border-[#E3B9B3] px-6 py-5 text-center">
+                <p className="text-base sm:text-lg font-semibold text-[#007580]">
+                  Viens t&apos;amuser à créer de jolies cartes chaque mois en bonne compagnie!
+                </p>
+              </div>
+
+              {/* Détails Zoom, Rediffusion et Options (sans image) */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-1">
+                <div className="rounded-2xl bg-[#7CA7AD]/12 border border-[#7CA7AD]/45 p-6 sm:p-7 space-y-3 text-sm sm:text-base text-[#1A2B2E] leading-relaxed">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#0095A9]">
+                    En direct &amp; en rediffusion
+                  </p>
+                  <p>
+                    Mon cours de cartes se donne en direct sur Zoom{' '}
+                    <strong className="font-semibold text-[#007580]">
+                      l&apos;avant-dernier mercredi de chaque mois
+                    </strong>
+                    . Vous pouvez me poser vos questions directement pendant le cours. Tu vas prendre de la confiance dans ta création et apprendre plein de petits trucs.
+                  </p>
+                  <p className="text-[#526669]">
+                    Le cours est enregistré et est disponible en rediffusion dans l&apos;Académie créative.
+                  </p>
+                </div>
+
+                <div className="rounded-2xl bg-white border border-[#E3B9B3] p-6 sm:p-7 space-y-3.5 text-sm sm:text-base text-[#526669] leading-relaxed">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#007580]">
+                    Deux façons d&apos;y participer
+                  </p>
+                  <ul className="space-y-3 text-[#1A2B2E]">
+                    <li className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-[#0095A9] shrink-0 mt-1" />
+                      <span>
+                        <strong className="font-semibold text-[#007580]">
+                          Option virtuelle (sans kit) :
+                        </strong>{' '}
+                        accède à la classe et au tutoriel si tu as déjà le matériel nécessaire à la maison.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-[#007580] shrink-0 mt-1" />
+                      <span>
+                        <strong className="font-semibold text-[#007580]">
+                          Option avec kit :
+                        </strong>{' '}
+                        profite pleinement de la classe avec le matériel préparé, en plus de recevoir des surprises à l&apos;occasion !
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            {/* 3. TÉMOIGNAGES — Bandeau Rose Pâle #E5D4D3 + bordures Rose Poudré #E3B9B3 */}
+            <section className="border-y border-[#E3B9B3] bg-[#E5D4D3]/50">
+              <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-8">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                  <div className="space-y-1.5">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#0095A9]">
+                      Témoignages de la communauté
+                    </p>
+                    <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#007580]">
+                      Ce que les élèves du Club disent :
+                    </h2>
+                  </div>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 140 36"
+                    fill="none"
+                    className="w-28 h-auto opacity-75 shrink-0 hidden sm:block"
+                  >
+                    <path d="M4 26 C35 26, 52 10, 82 10 C104 10, 118 16, 136 12" stroke="#007580" strokeWidth="1.5" strokeLinecap="round" />
+                    <path d="M12 31 C43 31, 60 15, 90 15 C112 15, 124 21, 136 18" stroke="#7CA7AD" strokeWidth="1.5" strokeLinecap="round" />
+                  </svg>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  {[
+                    {
+                      quote:
+                        "« J’avais pas tous les matériaux alors j’ai utilisé ce que j’avais. Merci Andrée encore pour une belle soirée comme on aime. »",
+                      author: 'Donna',
+                    },
+                    {
+                      quote:
+                        '« Merci Andrée pour ces beaux moments à créer ensemble... ça fait tellement de bien. »',
+                      author: 'Lise',
+                    },
+                    {
+                      quote:
+                        '« Merci pour ce beau cours et la belle soirée, c’est toujours un plaisir de vous « voir » mesdames! »',
+                      author: 'Marie-Josée',
+                    },
+                    {
+                      quote:
+                        "« J'ai beaucoup aimé mon expérience avec toi. Tu es un excellent professeur. Merci de partager tes connaissances avec nous. À réitérer... »",
+                      author: 'France',
+                    },
+                  ].map((item) => (
+                    <figure
+                      key={item.author}
+                      className="bg-white border border-[#E3B9B3] rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-2xs"
+                    >
+                      <blockquote className="text-sm sm:text-[15px] text-[#1A2B2E] leading-relaxed">
+                        {item.quote}
+                      </blockquote>
+                      <figcaption className="text-sm font-semibold text-[#0095A9]">
+                        — {item.author}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* 4. LE CLUB AVEC KIT — Duo Sable Doux #FAF1D1 + Bleu Côtier #7CA7AD + Sarcelle #007580 (sans image) */}
+            <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+              <div className="rounded-2xl bg-gradient-to-br from-[#FAF1D1]/70 via-white to-[#AFC6B7]/25 border border-[#7CA7AD]/50 p-7 sm:p-10 space-y-6">
+                <div className="max-w-3xl space-y-2">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#0095A9]">
+                    Livré directement chez toi
+                  </p>
+                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#007580]">
+                    LE CLUB AVEC KIT
+                  </h2>
+                  <p className="text-base text-[#526669] leading-relaxed">
+                    Avec le Club de cartes sous forme d&apos;abonnement, tu reçois un kit livré à votre maison à chaque mois, comprenant :
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                  <ul className="lg:col-span-7 space-y-3.5 text-sm sm:text-base text-[#1A2B2E]">
+                    <li className="flex items-start gap-3 bg-white border border-[#7CA7AD]/40 rounded-xl p-4">
+                      <Check className="w-5 h-5 text-[#0095A9] shrink-0 mt-0.5" />
+                      <span>
+                        La moitié du papier design, ruban, embellissements{' '}
+                        <strong className="font-semibold text-[#007580]">
+                          (valeur d&apos;environ 30$ en produit)
+                        </strong>
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-3 bg-white border border-[#7CA7AD]/40 rounded-xl p-4">
+                      <Check className="w-5 h-5 text-[#0095A9] shrink-0 mt-0.5" />
+                      <span>
+                        Le matériel pré-coupé pour faire{' '}
+                        <strong className="font-semibold text-[#007580]">
+                          6 cartes, (2 de chaque modèle)
+                        </strong>
+                      </span>
+                    </li>
+                  </ul>
+
+                  <div className="lg:col-span-5 space-y-4">
+                    <div className="flex items-start gap-3 rounded-xl bg-[#007580] text-white p-5">
+                      <Gift className="w-5 h-5 text-[#FAF1D1] shrink-0 mt-0.5" />
+                      <p className="text-sm sm:text-[15px] font-semibold leading-snug">
+                        Reçois avec ton kit un cadeau tous les 6 mois consécutifs!
+                      </p>
+                    </div>
+                    <div className="space-y-2 text-sm text-[#526669] leading-relaxed px-1">
+                      <p>
+                        Le jeu d’étampes ou le lot utilisé pour les projets n’est pas inclus, mais vous pouvez vous le procurer en supplément.
+                      </p>
+                      <p>Vous pouvez vous abonner et vous désabonner à tout moment.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* 5. QUI JE SUIS ? — Sauge Pastel #AFC6B7 + Rose Poudré #E3B9B3 (seule image conservée) */}
+            <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
+              <div className="rounded-2xl bg-gradient-to-r from-[#AFC6B7]/30 via-[#E5D4D3]/30 to-[#FAF1D1]/35 border border-[#E3B9B3] p-6 sm:p-9 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div className="md:col-span-4 flex justify-center">
+                  <div className="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden border-4 border-[#E3B9B3] bg-white shrink-0 shadow-xs">
+                    <img
+                      src={SITE_IMAGES.andreePortrait}
+                      alt="Andrée Catudal, démonstratrice indépendante Stampin' Up!"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+                <div className="md:col-span-8 space-y-3">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#0095A9]">
+                    Votre animatrice
+                  </p>
+                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#007580]">
+                    Qui je suis ?
+                  </h2>
+                  <p className="text-base text-[#1A2B2E] leading-relaxed">
+                    Je suis Andrée Catudal, démonstratrice indépendante Stampin&apos; Up! depuis plus de 10 ans.
+                  </p>
+                  <p className="text-base text-[#526669] leading-relaxed">
+                    J&apos;adore partager ma passion pour la création de cartes et passer du bon temps entre amies.
+                  </p>
+                  <p className="font-script text-4xl text-[#007580] pt-1 leading-none">
+                    Andrée Catudal
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* 6. OPTIONS D'ABONNEMENT AVEC OU SANS KIT */}
+            <section
+              id="forfaits"
+              className="border-t border-[#E3B9B3] bg-gradient-to-b from-[#E5D4D3]/35 via-[#FAF1D1]/25 to-white scroll-mt-20"
+            >
+              <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-10">
+                <div className="text-center max-w-2xl mx-auto space-y-2">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#0095A9]">
+                    Inscription au Club de cartes
+                  </p>
+                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#007580]">
+                    Choisis ta formule : sans kit ou avec kit
+                  </h2>
+                  <p className="text-sm sm:text-base text-[#526669]">
+                    Les deux formules incluent l&apos;accès immédiat aux 5 ans d&apos;archives, au cours Zoom mensuel, au tutoriel PDF et à la soirée créative libre.
+                  </p>
+                </div>
+
+                {/* 2 colonnes équilibrées et scannables — Sarcelle #007580 & Rose Poudré #E3B9B3 */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+                  {/* Colonne 1 : Sans kit / Virtuel (bandeau Sarcelle #007580 -> #0095A9) */}
+                  <div className="bg-white border-2 border-[#007580] rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs">
+                    <div>
+                      <div className="bg-gradient-to-r from-[#007580] to-[#0095A9] px-6 sm:px-8 py-5 flex items-start justify-between gap-3 text-white">
+                        <div className="flex items-center gap-3">
+                          <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/15 text-[#FAF1D1] shrink-0">
+                            <Video className="w-5 h-5" />
+                          </span>
+                          <div>
+                            <p className="text-xs font-semibold uppercase tracking-wider text-[#FAF1D1]">
+                              100 % en ligne · Accessible
+                            </p>
+                            <h3 className="text-xl sm:text-2xl font-bold text-white">
+                              Sans kit / Virtuel
+                            </h3>
+                          </div>
+                        </div>
+                        <span className="inline-flex items-center px-2.5 py-1 text-xs font-semibold rounded-md bg-[#FAF1D1] text-[#007580] whitespace-nowrap">
+                          Dès 25 $/mois
+                        </span>
+                      </div>
+
+                      <div className="p-6 sm:p-8 space-y-5">
+                        <p className="text-sm text-[#526669] leading-relaxed">
+                          Parfait pour commencer tout en douceur avec le matériel que tu as déjà à la maison — ou pour créer de partout dans le monde.
+                        </p>
+
+                        {/* 3 paliers virtuels sélectionnables */}
+                        <div
+                          className="space-y-2.5"
+                          role="radiogroup"
+                          aria-label="Forfaits sans kit / virtuel"
+                        >
+                          {VIRTUAL_PLANS.map((plan) => {
+                            const active = selectedVirtualPlan === plan.id;
+                            return (
+                              <button
+                                key={plan.id}
+                                type="button"
+                                role="radio"
+                                aria-checked={active}
+                                onClick={() => setSelectedVirtualPlan(plan.id)}
+                                className={`w-full text-left p-4 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007580] ${
+                                  active
+                                    ? 'border-2 border-[#007580] bg-[#7CA7AD]/12'
+                                    : 'border-[#DADADA] bg-white hover:border-[#0095A9]'
+                                }`}
+                              >
+                                <div className="flex items-start gap-3">
+                                  <span
+                                    aria-hidden="true"
+                                    className={`mt-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                                      active ? 'border-[#007580]' : 'border-[#B1B1B1]'
+                                    }`}
+                                  >
+                                    {active && (
+                                      <span className="w-2 h-2 rounded-full bg-[#007580]" />
+                                    )}
+                                  </span>
+                                  <div>
+                                    <div className="flex flex-wrap items-center gap-2">
+                                      <span className="text-sm font-semibold text-[#1A2B2E]">
+                                        {plan.label}
+                                      </span>
+                                      {plan.savingsBadge && (
+                                        <span
+                                          className={`inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded-md whitespace-nowrap ${
+                                            plan.id === 'semiannual'
+                                              ? 'bg-[#0095A9] text-white'
+                                              : 'bg-[#FAF1D1] text-[#007580] border border-[#E3B9B3]'
+                                          }`}
+                                        >
+                                          {plan.savingsBadge}
+                                        </span>
+                                      )}
+                                    </div>
+                                    <p className="text-xs text-[#526669] mt-0.5">{plan.note}</p>
+                                  </div>
+                                </div>
+
+                                <div className="text-right shrink-0 tabular-nums">
+                                  <div className="flex items-baseline justify-end gap-1.5">
+                                    {plan.compareAt && (
+                                      <span className="text-xs text-[#526669] line-through">
+                                        {plan.compareAt}
+                                      </span>
+                                    )}
+                                    <span className="text-lg font-bold text-[#007580]">
+                                      {plan.price}
+                                    </span>
+                                  </div>
+                                  <span className="text-[11px] text-[#526669] block -mt-0.5">
+                                    {plan.cadence}
+                                  </span>
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        <ul className="space-y-2 text-xs sm:text-sm text-[#1A2B2E] pt-1">
+                          <li className="flex items-start gap-2">
+                            <Check className="w-4 h-4 text-[#0095A9] shrink-0 mt-0.5" />
+                            <span>Cours Zoom en direct + rediffusion + tutoriel PDF chaque mois</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <Check className="w-4 h-4 text-[#0095A9] shrink-0 mt-0.5" />
+                            <span>Accès immédiat aux 5 ans d&apos;archives et vidéos techniques</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <Check className="w-4 h-4 text-[#0095A9] shrink-0 mt-0.5" />
+                            <span>Soirée créative libre sur Zoom incluse</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div className="px-6 sm:px-8 pb-6 sm:pb-8">
+                      <a
+                        href={activeVirtualPlan.checkoutUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#007580] hover:bg-[#0095A9] rounded-xl transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007580]"
+                      >
+                        <span>Je m&apos;inscris — {activeVirtualPlan.price} {activeVirtualPlan.cadence}</span>
+                        <ExternalLink className="w-4 h-4 shrink-0" />
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Colonne 2 : Avec kit mensuel (bandeau Rose Poudré #E3B9B3 -> #E5D4D3) */}
+                  <div className="bg-white border-2 border-[#E3B9B3] rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs">
+                    <div>
+                      <div className="bg-gradient-to-r from-[#E3B9B3] to-[#E5D4D3] px-6 sm:px-8 py-5 flex items-start justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#007580] text-white shrink-0">
+                            <Package className="w-5 h-5" />
+                          </span>
+                          <div>
+                            <p className="text-xs font-semibold uppercase tracking-wider text-[#007580]">
+                              Clé en main · Matériel inclus
+                            </p>
+                            <h3 className="text-xl sm:text-2xl font-bold text-[#1A2B2E]">
+                              Le Club avec kit
+                            </h3>
+                          </div>
+                        </div>
+                        <span className="inline-flex items-center px-2.5 py-1 text-xs font-semibold rounded-md bg-[#FAF1D1] text-[#007580] whitespace-nowrap">
+                          Cadeau aux 6 mois
+                        </span>
+                      </div>
+
+                      <div className="p-6 sm:p-8 space-y-5">
+                        <p className="text-sm text-[#526669] leading-relaxed">
+                          Tout l&apos;accès virtuel <strong>plus</strong> le matériel préparé chaque mois (~30 $ de papier design, ruban, embellissements + pièces pré-coupées pour 6 cartes).
+                        </p>
+
+                        {/* 2 options avec kit sélectionnables */}
+                        <div
+                          className="space-y-2.5"
+                          role="radiogroup"
+                          aria-label="Forfaits avec kit"
+                        >
+                          {KIT_PLANS.map((plan) => {
+                            const active = selectedKitPlan === plan.id;
+                            return (
+                              <button
+                                key={plan.id}
+                                type="button"
+                                role="radio"
+                                aria-checked={active}
+                                onClick={() => setSelectedKitPlan(plan.id)}
+                                className={`w-full text-left p-4 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007580] ${
+                                  active
+                                    ? 'border-2 border-[#007580] bg-[#E5D4D3]/35'
+                                    : 'border-[#DADADA] bg-white hover:border-[#E3B9B3]'
+                                }`}
+                              >
+                                <div className="flex items-start gap-3">
+                                  <span
+                                    aria-hidden="true"
+                                    className={`mt-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                                      active ? 'border-[#007580]' : 'border-[#B1B1B1]'
+                                    }`}
+                                  >
+                                    {active && (
+                                      <span className="w-2 h-2 rounded-full bg-[#007580]" />
+                                    )}
+                                  </span>
+                                  <div>
+                                    <span className="text-sm font-semibold text-[#1A2B2E] block">
+                                      {plan.label}
+                                    </span>
+                                    <p className="text-xs text-[#526669] mt-0.5">{plan.note}</p>
+                                  </div>
+                                </div>
+
+                                <div className="text-right shrink-0 tabular-nums">
+                                  <span className="text-lg font-bold text-[#007580] block">
+                                    {plan.price}
+                                  </span>
+                                  <span className="text-[11px] text-[#526669] block -mt-0.5">
+                                    {plan.cadence}
+                                  </span>
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        {/* Date limite logistique du kit */}
+                        <div className="flex items-start gap-2.5 rounded-xl bg-[#FAF1D1] border border-[#E3B9B3] p-3.5">
+                          <Clock className="w-4 h-4 text-[#007580] shrink-0 mt-0.5" />
+                          <p className="text-xs sm:text-[13px] text-[#1A2B2E] leading-relaxed">
+                            <strong className="font-semibold text-[#007580]">Date limite du kit :</strong> Inscris-toi avant le <strong>5 du mois</strong> pour recevoir le kit du mois en cours (les commandes de produits et envois postaux partent juste après).
+                          </p>
+                        </div>
+
+                        <ul className="space-y-2 text-xs sm:text-sm text-[#1A2B2E]">
+                          <li className="flex items-start gap-2">
+                            <Check className="w-4 h-4 text-[#0095A9] shrink-0 mt-0.5" />
+                            <span>Tout l&apos;accès virtuel + 5 ans d&apos;archives inclus</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <Check className="w-4 h-4 text-[#0095A9] shrink-0 mt-0.5" />
+                            <span>Cadeau surprise offert tous les 6 mois consécutifs</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div className="px-6 sm:px-8 pb-6 sm:pb-8">
+                      <a
+                        href={activeKitPlan.checkoutUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#007580] hover:bg-[#0095A9] rounded-xl transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007580]"
+                      >
+                        <span>Je m&apos;inscris — {activeKitPlan.price} {activeKitPlan.cadence}</span>
+                        <ExternalLink className="w-4 h-4 shrink-0" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Mention légale unique, discrète et claire */}
+                <p className="text-xs text-[#526669] text-center max-w-2xl mx-auto leading-relaxed">
+                  Tous les forfaits sont des abonnements facturés automatiquement selon la fréquence choisie (mensuelle, aux 3 mois ou aux 6 mois) jusqu&apos;à annulation. Tu peux annuler en tout temps à partir de la page de gestion de ton compte, sans engagement.
+                </p>
+
+                {/* Micro-FAQ : 3 questions rapides juste sous les prix */}
+                <div className="pt-6 border-t border-[#E3B9B3] space-y-6">
+                  <div className="text-center space-y-1">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#0095A9]">
+                      Questions fréquentes
+                    </p>
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#007580]">
+                      Encore une petite hésitation ?
+                    </h3>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    {[
+                      {
+                        q: 'Est-ce que je dois être experte ?',
+                        a: 'Non ! Le Club est conçu pour être accessible aux débutantes comme aux passionnées. Chaque étape est guidée simplement, sans pression.',
+                        accent: 'border-[#7CA7AD]/50 bg-[#7CA7AD]/10',
+                      },
+                      {
+                        q: 'Que faire si je ne peux pas assister au Zoom en direct ?',
+                        a: "Aucun souci : la rediffusion complète et le tutoriel PDF sont déposés dans l'Académie créative pour créer à ton rythme.",
+                        accent: 'border-[#E3B9B3] bg-[#E5D4D3]/30',
+                      },
+                      {
+                        q: "Comment fonctionne l'annulation ?",
+                        a: 'En un clic directement dans la page de gestion de ton compte, à tout moment et sans aucun engagement.',
+                        accent: 'border-[#8EA095]/50 bg-[#AFC6B7]/25',
+                      },
+                    ].map((faq) => (
+                      <div
+                        key={faq.q}
+                        className={`border rounded-2xl p-5 sm:p-6 space-y-2 ${faq.accent}`}
+                      >
+                        <h4 className="text-sm sm:text-[15px] font-bold text-[#007580] leading-snug">
+                          {faq.q}
+                        </h4>
+                        <p className="text-xs sm:text-sm text-[#1A2B2E]/85 leading-relaxed">
+                          {faq.a}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
           </div>
         )}
 
