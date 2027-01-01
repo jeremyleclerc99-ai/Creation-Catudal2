@@ -8,7 +8,6 @@ import {
   Play,
   ShoppingBag,
 } from 'lucide-react';
-import { OneSheetWonderDiagram } from '../BrandMark';
 import { PostContentRenderer } from '../PostContentRenderer';
 import { getAdjacentPosts, getPostBySlug, normalizeSlug } from '../../data/posts';
 import { ONE_SHEET_WONDER_CARDS, SITE_IMAGES, type RouteSlug } from '../../data/siteArchitecture';
@@ -113,7 +112,6 @@ const StickyConversionSidebar: React.FC<{ onGo: (route: RouteSlug) => void }> = 
 
 const OneSheetWonderShowcase: React.FC<{ onGo: (route: RouteSlug) => void }> = ({ onGo }) => {
   const [selectedCard, setSelectedCard] = useState<number | null>(1);
-  const [planTab, setPlanTab] = useState<'interactive' | 'original'>('interactive');
 
   const videoChapters = [
     {
@@ -217,56 +215,22 @@ const OneSheetWonderShowcase: React.FC<{ onGo: (route: RouteSlug) => void }> = (
               </p>
             </div>
 
-            {/* Cutting Plan: Interactive Diagram + Original Annotated Sheet */}
+            {/* Original Annotated Cutting Plan Sheet */}
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-medium uppercase tracking-wider text-[#007580]">
-                  Plan de coupe 12" × 12"
-                </span>
-                <div className="inline-flex p-0.5 bg-[#F8FAFA] border border-[#DADADA] rounded-lg">
-                  <button
-                    type="button"
-                    onClick={() => setPlanTab('interactive')}
-                    className={`px-3 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer ${
-                      planTab === 'interactive'
-                        ? 'bg-[#007580] text-white'
-                        : 'text-[#526669] hover:text-[#1A2B2E]'
-                    }`}
-                  >
-                    Plan interactif
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPlanTab('original')}
-                    className={`px-3 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer ${
-                      planTab === 'original'
-                        ? 'bg-[#007580] text-white'
-                        : 'text-[#526669] hover:text-[#1A2B2E]'
-                    }`}
-                  >
-                    Plan original annoté
-                  </button>
-                </div>
-              </div>
-
-              {planTab === 'interactive' ? (
-                <OneSheetWonderDiagram
-                  selectedCard={selectedCard}
-                  onSelectCard={(num) => setSelectedCard(num)}
+              <span className="text-xs font-medium uppercase tracking-wider text-[#007580]">
+                Plan de coupe 12" × 12"
+              </span>
+              <figure className="bg-white border border-[#DADADA] rounded-xl p-5 space-y-3">
+                <img
+                  src={SITE_IMAGES.oneSheetWonderPlan}
+                  alt="Plan de coupe original One Sheet Wonder 12 x 12 annoté avec mesures par Andrée Catudal"
+                  referrerPolicy="no-referrer"
+                  className="w-full max-w-lg mx-auto rounded-lg"
                 />
-              ) : (
-                <figure className="bg-white border border-[#DADADA] rounded-xl p-5 space-y-3">
-                  <img
-                    src={SITE_IMAGES.oneSheetWonderPlan}
-                    alt="Plan de coupe original One Sheet Wonder 12 x 12 annoté avec mesures par Andrée Catudal"
-                    referrerPolicy="no-referrer"
-                    className="w-full max-w-lg mx-auto rounded-lg"
-                  />
-                  <figcaption className="text-xs text-center text-[#526669]">
-                    Gabarit original 12" × 12" avec mesures exactes et numérotation miroir (#1 à #17).
-                  </figcaption>
-                </figure>
-              )}
+                <figcaption className="text-xs text-center text-[#526669]">
+                  Gabarit original 12" × 12" avec mesures exactes et numérotation miroir (#1 à #17).
+                </figcaption>
+              </figure>
             </div>
 
             {/* Structured Video Chapters + Card Photos */}
@@ -407,7 +371,6 @@ export const SinglePostPage: React.FC<SinglePostPageProps> = ({
   slug = 'one-sheet-wonder-murmure-des-bois',
   onNavigate,
 }) => {
-  const [oswSelectedCard, setOswSelectedCard] = useState<number | null>(1);
 
   const go = (route: RouteSlug) => {
     onNavigate(route);
@@ -524,18 +487,6 @@ export const SinglePostPage: React.FC<SinglePostPageProps> = ({
             )}
 
             <PostContentRenderer post={post} />
-
-            {post.slug === 'one-sheet-wonder-murmure-des-bois' && (
-              <div className="space-y-3 pt-2">
-                <p className="text-xs font-medium uppercase tracking-wider text-[#007580]">
-                  Plan de coupe interactif 12" × 12"
-                </p>
-                <OneSheetWonderDiagram
-                  selectedCard={oswSelectedCard}
-                  onSelectCard={setOswSelectedCard}
-                />
-              </div>
-            )}
 
             {/* Closing Note & Primary Shop CTA */}
             <div className="bg-[#E5D4D3]/25 border border-[#E5D4D3] rounded-2xl p-6 sm:p-8 space-y-4">
