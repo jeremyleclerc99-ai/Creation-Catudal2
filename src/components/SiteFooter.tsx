@@ -124,7 +124,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onNavigate }) => {
             <ul className="space-y-2 text-sm">
               <li>
                 <a
-                  href="https://www.youtube.com/"
+                  href="https://www.youtube.com/channel/UCX9Bj1VziOheo1Jne8x8YmQ"
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-[#007580]"
@@ -134,7 +134,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
-                  href="https://www.facebook.com/"
+                  href="https://www.facebook.com/AndreeCatudal"
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-[#007580]"
@@ -144,7 +144,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
-                  href="https://www.instagram.com/"
+                  href="https://www.instagram.com/creation.catudal/"
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-[#007580]"
