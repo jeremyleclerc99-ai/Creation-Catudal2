@@ -234,7 +234,7 @@ export const BlogArchivePage: React.FC<BlogArchivePageProps> = ({ onNavigate }) 
         {filteredPosts.length === 0 ? (
           <div className="border border-[#DADADA] rounded-2xl p-10 text-center space-y-3">
             <p className="text-base font-medium text-[#1A2B2E]">
-              Aucun article ne correspond à votre recherche.
+              Aucun article ne correspond à ta recherche.
             </p>
             <button
               type="button"
@@ -409,16 +409,16 @@ export const BlogArchivePage: React.FC<BlogArchivePageProps> = ({ onNavigate }) 
         <section className="bg-gradient-to-r from-[#E5D4D3]/45 via-[#FAF1D1]/45 to-[#E5D4D3]/30 border border-[#E5D4D3] rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="space-y-1 max-w-xl">
             <p className="text-xs font-medium uppercase tracking-wider text-[#007580]">
-              Ne manquez aucun tutoriel
+              Ne manque aucun tutoriel
             </p>
             <h2 className="text-xl font-semibold text-[#1A2B2E]">
-              Recevez mes nouveaux plans de coupe et idées de cartes par courriel
+              Reçois mes nouveaux plans de coupe et idées de cartes par courriel
             </h2>
           </div>
 
           {newsletterDone ? (
             <div className="inline-flex items-center gap-2 text-sm font-medium text-[#007580] bg-white border border-[#DADADA] px-4 py-2.5 rounded-lg">
-              <Check className="w-4 h-4" /> Merci ! Vérifiez votre boîte de réception.
+              <Check className="w-4 h-4" /> Merci ! Vérifie ta boîte de réception.
             </div>
           ) : (
             <form
@@ -433,7 +433,7 @@ export const BlogArchivePage: React.FC<BlogArchivePageProps> = ({ onNavigate }) 
                 required
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
-                placeholder="votre@courriel.com"
+                placeholder="ton@courriel.com"
                 className="px-3.5 py-2.5 text-sm bg-white border border-[#DADADA] rounded-lg focus:outline-none focus:border-[#007580] min-w-[240px]"
               />
               <button

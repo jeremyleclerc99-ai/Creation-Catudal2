@@ -33,7 +33,7 @@ const StickyConversionSidebar: React.FC<{ onGo: (route: RouteSlug) => void }> = 
           Télécharger le plan de coupe avec mesures
         </h2>
         <p className="text-xs text-[#526669] leading-relaxed">
-          Gardez le gabarit 12" × 12" numéroté dans votre atelier pour le réutiliser avec n’importe quel papier design.
+          Garde le gabarit 12" × 12" numéroté dans ton atelier pour le réutiliser avec n’importe quel papier design.
         </p>
 
         {pdfRequested ? (
@@ -54,7 +54,7 @@ const StickyConversionSidebar: React.FC<{ onGo: (route: RouteSlug) => void }> = 
               required
               value={pdfEmail}
               onChange={(e) => setPdfEmail(e.target.value)}
-              placeholder="votre@courriel.com"
+              placeholder="ton@courriel.com"
               className="w-full px-3 py-2 text-sm bg-white border border-[#DADADA] rounded-lg focus:outline-none focus:border-[#007580]"
             />
             <button
@@ -76,7 +76,7 @@ const StickyConversionSidebar: React.FC<{ onGo: (route: RouteSlug) => void }> = 
           Boutique officielle Stampin’ Up!
         </h3>
         <p className="text-xs text-[#526669] leading-relaxed">
-          Commandez vos papiers, encres et outils coordonnés via ma boutique Stampin’ Up! Canada (Démo ID 2126905).
+          Commande tes papiers, encres et outils coordonnés via ma boutique Stampin’ Up! Canada (Démo ID 2126905).
         </p>
         <a
           href="https://www.stampinup.ca/fr/?demoid=2126905"
@@ -94,7 +94,7 @@ const StickyConversionSidebar: React.FC<{ onGo: (route: RouteSlug) => void }> = 
         <p className="text-xs uppercase tracking-wider text-[#FAF1D1]">
           Envie de créer chaque mois ?
         </p>
-        <h3 className="text-lg font-semibold">Rejoignez le Club de cartes</h3>
+        <h3 className="text-lg font-semibold">Rejoins le Club de cartes</h3>
         <p className="text-xs text-white/85 leading-relaxed">
           Un atelier Zoom mensuel convivial avec kit postal ou accès virtuel à toute l’Académie créative.
         </p>
@@ -394,7 +394,7 @@ export const SinglePostPage: React.FC<SinglePostPageProps> = ({
           Cet article est introuvable
         </h1>
         <p className="text-sm text-[#526669]">
-          L’adresse demandée ne correspond à aucune publication. Explorez tous nos projets et tutoriels sur le blog.
+          L’adresse demandée ne correspond à aucune publication. Explore tous nos projets et tutoriels sur le blog.
         </p>
         <div className="flex justify-center gap-3 pt-2">
           <button
@@ -491,7 +491,7 @@ export const SinglePostPage: React.FC<SinglePostPageProps> = ({
             {/* Closing Note & Primary Shop CTA */}
             <div className="bg-[#E5D4D3]/25 border border-[#E5D4D3] rounded-2xl p-6 sm:p-8 space-y-4">
               <p className="text-base text-[#1A2B2E] leading-relaxed">
-                Envie de recréer ou de commander vos produits favoris ? Retrouvez tous les papiers, encres et outils coordonnés dans ma boutique officielle Stampin’ Up! Canada.
+                Envie de recréer ou de commander tes produits favoris ? Retrouve tous les papiers, encres et outils coordonnés dans ma boutique officielle Stampin’ Up! Canada.
               </p>
               <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#DADADA]">
                 <div>

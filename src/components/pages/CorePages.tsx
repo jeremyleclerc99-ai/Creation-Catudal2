@@ -304,7 +304,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
                         Tutoriels PDF à télécharger
                       </h1>
                       <p className="text-sm sm:text-base text-[#526669] leading-relaxed">
-                        Retrouvez mes fiches techniques imprimables avec schémas de coupe, mesures précises et consignes d’assemblage — tutoriels gratuits et collections exclusives.
+                        Retrouve mes fiches techniques imprimables avec schémas de coupe, mesures précises et consignes d’assemblage — tutoriels gratuits et collections exclusives.
                       </p>
                     </div>
                     <p className="text-xs text-[#526669] tabular-nums shrink-0">
@@ -350,7 +350,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
                         Nos prochains tutoriels PDF exclusifs seront ajoutés ici très bientôt.
                       </p>
                       <p className="text-sm text-[#526669] max-w-lg mx-auto">
-                        En attendant, profitez de nos {TUTORIALS.filter((t) => !t.isPaid).length} fiches gratuites ou découvrez les projets mensuels du Club de cartes.
+                        En attendant, profite de nos {TUTORIALS.filter((t) => !t.isPaid).length} fiches gratuites ou découvre les projets mensuels du Club de cartes.
                       </p>
                       <div className="flex flex-wrap justify-center gap-3 pt-1">
                         <button
@@ -505,7 +505,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
                     <span>Club de cartes · Académie créative</span>
                   </p>
                   <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight leading-[1.15] text-white">
-                    Créez trois magnifiques cartes chaque mois{' '}
+                    Crée trois magnifiques cartes chaque mois{' '}
                     <span className="text-[#FAF1D1]">même si tu as peu de temps!</span>
                   </h1>
                   <p className="text-base sm:text-lg text-white/90 leading-relaxed">
@@ -615,7 +615,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
                     <strong className="font-semibold text-[#007580]">
                       l&apos;avant-dernier mercredi de chaque mois
                     </strong>
-                    . Vous pouvez me poser vos questions directement pendant le cours. Tu vas prendre de la confiance dans ta création et apprendre plein de petits trucs.
+                    . Tu peux me poser tes questions directement pendant le cours. Tu vas prendre de la confiance dans ta création et apprendre plein de petits trucs.
                   </p>
                   <p className="text-[#526669]">
                     Le cours est enregistré et est disponible en rediffusion dans l&apos;Académie créative.
@@ -723,7 +723,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
                     LE CLUB AVEC KIT
                   </h2>
                   <p className="text-base text-[#526669] leading-relaxed">
-                    Avec le Club de cartes sous forme d&apos;abonnement, tu reçois un kit livré à votre maison à chaque mois, comprenant :
+                    Avec le Club de cartes sous forme d&apos;abonnement, tu reçois un kit livré chez toi chaque mois, comprenant :
                   </p>
                 </div>
 
@@ -758,9 +758,9 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
                     </div>
                     <div className="space-y-2 text-sm text-[#526669] leading-relaxed px-1">
                       <p>
-                        Le jeu d’étampes ou le lot utilisé pour les projets n’est pas inclus, mais vous pouvez vous le procurer en supplément.
+                        Le jeu d’étampes ou le lot utilisé pour les projets n’est pas inclus, mais tu peux te le procurer en supplément.
                       </p>
-                      <p>Vous pouvez vous abonner et vous désabonner à tout moment.</p>
+                      <p>Tu peux t’abonner et te désabonner à tout moment.</p>
                     </div>
                   </div>
                 </div>
@@ -782,7 +782,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
                 </div>
                 <div className="md:col-span-8 space-y-3">
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#0095A9]">
-                    Votre animatrice
+                    Ton animatrice
                   </p>
                   <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#007580]">
                     Qui je suis ?
@@ -1137,7 +1137,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
               </p>
               <h1 className="text-3xl font-semibold">Catalogue Stampin’ Up! en vigueur</h1>
               <p className="text-base text-[#526669]">
-                Feuilletez la collection actuelle en format numérique ou demandez votre exemplaire papier gratuit (au Canada).
+                Feuillette la collection actuelle en format numérique ou demande ton exemplaire papier gratuit (au Canada).
               </p>
             </div>
 
@@ -1200,7 +1200,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
                 Joindre Les Scrapbookeuses passionnées!
               </h1>
               <p className="text-base text-[#526669] leading-relaxed">
-                La trousse de démarrage reste la meilleure offre chez Stampin’ Up! : que ce soit pour économiser sur votre propre matériel ou développer votre activité créative, vous décidez de votre rythme.
+                La trousse de démarrage reste la meilleure offre chez Stampin’ Up! : que ce soit pour économiser sur ton propre matériel ou développer ton activité créative, tu décides de ton rythme.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <button
@@ -1231,7 +1231,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-[#007580] shrink-0 mt-0.5" />
-                  <span>Rabais membre de 20 % sur vos achats suivants</span>
+                  <span>Rabais membre de 20 % sur tes achats suivants</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-[#007580] shrink-0 mt-0.5" />
@@ -1269,9 +1269,9 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
 
             <div className="bg-gradient-to-br from-[#E5D4D3]/45 to-[#FAF1D1]/45 border border-[#E5D4D3] rounded-2xl p-6 space-y-3">
               <Sparkles className="w-5 h-5 text-[#007580]" />
-              <h2 className="text-xl font-semibold">Même si vous débutez complètement</h2>
+              <h2 className="text-xl font-semibold">Même si tu débutes complètement</h2>
               <p className="text-sm text-[#526669] leading-relaxed">
-                Je suis là pour vous montrer les bases de l’art du papier et de l’étampage afin de vous aider à démarrer du bon pied. Vous n’êtes jamais seule ni laissée à vous-même, et vous accédez aussi à mes formations vidéo.
+                Je suis là pour te montrer les bases de l’art du papier et de l’étampage afin de t’aider à démarrer du bon pied. Tu n’es jamais seule ni laissée à toi-même, et tu accèdes aussi à mes formations vidéo.
               </p>
               <div className="pt-2 text-sm text-[#1A2B2E] space-y-1">
                 <p>
@@ -1343,7 +1343,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!contactName.trim() || !contactEmail.includes('@') || !contactMessage.trim()) {
-      setContactError('Merci de remplir votre nom, un courriel valide et votre message.');
+      setContactError('Merci de remplir ton nom, un courriel valide et ton message.');
       return;
     }
     setContactError('');
@@ -1369,7 +1369,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
             Me contacter
           </h1>
           <p className="text-sm sm:text-base text-[#526669] leading-relaxed">
-            Une question sur un produit Stampin’ Up!, le Club de cartes ou l’adhésion à mon équipe ? Il me fera grand plaisir de vous répondre rapidement.
+            Une question sur un produit Stampin’ Up!, le Club de cartes ou l’adhésion à mon équipe ? Il me fera grand plaisir de te répondre rapidement.
           </p>
 
           <div className="bg-[#E5D4D3]/25 border border-[#E5D4D3] rounded-2xl p-5 space-y-3 text-sm">
@@ -1398,7 +1398,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
               </div>
               <h2 className="text-xl font-semibold text-[#1A2B2E]">Message envoyé !</h2>
               <p className="text-sm text-[#526669] max-w-md mx-auto">
-                Merci {contactName}. Votre demande concernant « {contactTopic} » a bien été enregistrée pour {contactEmail}.
+                Merci {contactName}. Ta demande concernant « {contactTopic} » a bien été enregistrée pour {contactEmail}.
               </p>
               <button
                 type="button"
@@ -1416,7 +1416,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label htmlFor="c-name" className="text-xs font-medium text-[#1A2B2E]">
-                    Votre prénom et nom
+                    Ton prénom et nom
                   </label>
                   <input
                     id="c-name"
@@ -1436,7 +1436,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
                     type="email"
                     value={contactEmail}
                     onChange={(e) => setContactEmail(e.target.value)}
-                    placeholder="vous@exemple.com"
+                    placeholder="ton@exemple.com"
                     className="w-full px-3.5 py-2.5 text-sm border border-[#DADADA] rounded-lg focus:outline-none focus:border-[#007580]"
                   />
                 </div>
@@ -1444,7 +1444,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
 
               <div className="space-y-1.5">
                 <label htmlFor="c-topic" className="text-xs font-medium text-[#1A2B2E]">
-                  Sujet de votre demande
+                  Sujet de ta demande
                 </label>
                 <select
                   id="c-topic"
@@ -1462,14 +1462,14 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
 
               <div className="space-y-1.5">
                 <label htmlFor="c-msg" className="text-xs font-medium text-[#1A2B2E]">
-                  Votre message
+                  Ton message
                 </label>
                 <textarea
                   id="c-msg"
                   rows={4}
                   value={contactMessage}
                   onChange={(e) => setContactMessage(e.target.value)}
-                  placeholder="Écrivez-moi votre question..."
+                  placeholder="Écris-moi ta question..."
                   className="w-full px-3.5 py-2.5 text-sm border border-[#DADADA] rounded-lg focus:outline-none focus:border-[#007580]"
                 />
               </div>
