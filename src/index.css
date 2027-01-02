@@ -39,3 +39,45 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+@keyframes hero-gradient-drift {
+  0% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-28px, 18px, 0) scale(1.07);
+  }
+  100% {
+    transform: translate3d(16px, -14px, 0) scale(0.97);
+  }
+}
+
+@keyframes hero-gradient-drift-alt {
+  0% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -20px, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-18px, 14px, 0) scale(0.98);
+  }
+}
+
+.animate-hero-drift {
+  animation: hero-gradient-drift 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-hero-drift-alt {
+  animation: hero-gradient-drift-alt 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-drift,
+  .animate-hero-drift-alt {
+    animation: none;
+  }
+}
+

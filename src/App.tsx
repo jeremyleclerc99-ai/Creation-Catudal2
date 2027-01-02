@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Compass, Layout } from 'lucide-react';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { HomePage } from './components/pages/HomePage';
 import { BlogArchivePage } from './components/pages/BlogArchivePage';
 import { SinglePostPage } from './components/pages/SinglePostPage';
@@ -218,6 +219,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#1A2B2E]">
+      <ScrollProgressBar routeKey={`${workspaceMode}:${currentRoute}`} />
       {/* Non-sticky Studio Mode & URL Bar */}
       <div className="bg-[#1A2B2E] text-white border-b border-white/10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-3">
