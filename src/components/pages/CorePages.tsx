@@ -139,7 +139,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
         {isBoutiqueView && (
           <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-12 sm:pt-9 sm:pb-16">
             <header className="max-w-2xl space-y-2 mb-7">
-              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#007580]">
+              <h1 className="text-3xl sm:text-4xl font-bold italic tracking-tight text-[#007580]">
                 La Boutique
               </h1>
               <p className="text-sm sm:text-base text-[#526669] leading-relaxed">
@@ -181,54 +181,54 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
                 </div>
               </a>
 
-              {/* Carte 2 : Le Club de cartes (Académie créative) */}
+              {/* Carte 2 : Le Club de cartes (Académie créative) — Hover Bleu Côtier & Turquoise */}
               <a
                 href="#/club-creatif-stampin-up/"
                 onClick={(e) => {
                   e.preventDefault();
                   go('/club-creatif-stampin-up/');
                 }}
-                className="group flex flex-col justify-between gap-5 p-6 sm:p-7 rounded-2xl border border-[#E5D4D3] bg-white hover:border-[#007580] hover:bg-[#F8FAFA]/60 hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007580]"
+                className="group flex flex-col justify-between gap-5 p-6 sm:p-7 rounded-2xl border border-[#E5D4D3] bg-white hover:border-[#0095A9] hover:bg-gradient-to-br hover:from-[#7CA7AD]/35 hover:via-[#7CA7AD]/15 hover:to-[#FAF1D1]/35 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007580]"
               >
                 <div className="space-y-3.5">
-                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#E5D4D3]/40 text-[#007580] shrink-0">
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#7CA7AD]/25 text-[#007580] group-hover:bg-[#0095A9] group-hover:text-white transition-colors shrink-0">
                     <Calendar className="w-5 h-5" />
                   </span>
                   <div className="space-y-1.5">
                     <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1A2B2E] group-hover:text-[#007580] transition-colors">
                       Le Club de cartes (Académie créative)
                     </h2>
-                    <p className="text-sm sm:text-[15px] text-[#526669] leading-relaxed">
+                    <p className="text-sm sm:text-[15px] text-[#526669] group-hover:text-[#1A2B2E]/85 leading-relaxed transition-colors">
                       Cours mensuels en direct, 5 ans d&apos;archives et kits livrés à la maison.
                     </p>
                   </div>
                 </div>
                 <div className="pt-1">
-                  <span className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#007580] bg-[#F8FAFA] border border-[#DADADA] group-hover:border-[#007580] group-hover:bg-[#007580] group-hover:text-white rounded-lg transition-colors whitespace-nowrap">
+                  <span className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#007580] bg-[#F8FAFA] border border-[#DADADA] group-hover:border-[#0095A9] group-hover:bg-[#0095A9] group-hover:text-white rounded-lg transition-colors whitespace-nowrap">
                     <span>Découvrir le Club</span>
                     <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </span>
                 </div>
               </a>
 
-              {/* Carte 3 : Tutoriels PDF (Gratuits & Payants) */}
+              {/* Carte 3 : Tutoriels PDF (Gratuits & Payants) — Hover Sauge Pastel */}
               <a
                 href="#/tutoriels/"
                 onClick={(e) => {
                   e.preventDefault();
                   go('/tutoriels/');
                 }}
-                className="group flex flex-col justify-between gap-5 p-6 sm:p-7 rounded-2xl border border-[#E5D4D3] bg-white hover:border-[#007580] hover:bg-[#F8FAFA]/60 hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007580]"
+                className="group flex flex-col justify-between gap-5 p-6 sm:p-7 rounded-2xl border border-[#E5D4D3] bg-white hover:border-[#8EA095] hover:bg-gradient-to-br hover:from-[#AFC6B7]/50 hover:via-[#AFC6B7]/22 hover:to-[#FAF1D1]/35 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007580]"
               >
                 <div className="space-y-3.5">
-                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#E5D4D3]/40 text-[#007580] shrink-0">
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#AFC6B7]/35 text-[#007580] group-hover:bg-[#8EA095] group-hover:text-white transition-colors shrink-0">
                     <FileDown className="w-5 h-5" />
                   </span>
                   <div className="space-y-1.5">
                     <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1A2B2E] group-hover:text-[#007580] transition-colors">
                       Tutoriels PDF (Gratuits &amp; Payants)
                     </h2>
-                    <p className="text-sm sm:text-[15px] text-[#526669] leading-relaxed">
+                    <p className="text-sm sm:text-[15px] text-[#526669] group-hover:text-[#1A2B2E]/85 leading-relaxed transition-colors">
                       Pas-à-pas détaillés à télécharger pour créer à ton rythme.
                     </p>
                   </div>
@@ -241,24 +241,24 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
                 </div>
               </a>
 
-              {/* Carte 4 : Catalogues Stampin' Up! */}
+              {/* Carte 4 : Catalogues Stampin' Up! — Hover Sable Doux & Rose Poudré */}
               <a
                 href="#/catalogues-stampinup/"
                 onClick={(e) => {
                   e.preventDefault();
                   go('/catalogues-stampinup/');
                 }}
-                className="group flex flex-col justify-between gap-5 p-6 sm:p-7 rounded-2xl border border-[#E5D4D3] bg-white hover:border-[#007580] hover:bg-[#F8FAFA]/60 hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007580]"
+                className="group flex flex-col justify-between gap-5 p-6 sm:p-7 rounded-2xl border border-[#E5D4D3] bg-white hover:border-[#E3B9B3] hover:bg-gradient-to-br hover:from-[#FAF1D1]/90 hover:via-[#E5D4D3]/45 hover:to-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007580]"
               >
                 <div className="space-y-3.5">
-                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#E5D4D3]/40 text-[#007580] shrink-0">
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#FAF1D1] text-[#007580] group-hover:bg-[#007580] group-hover:text-[#FAF1D1] transition-colors shrink-0">
                     <BookOpen className="w-5 h-5" />
                   </span>
                   <div className="space-y-1.5">
                     <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1A2B2E] group-hover:text-[#007580] transition-colors">
                       Catalogues Stampin’ Up!
                     </h2>
-                    <p className="text-sm sm:text-[15px] text-[#526669] leading-relaxed">
+                    <p className="text-sm sm:text-[15px] text-[#526669] group-hover:text-[#1A2B2E]/85 leading-relaxed transition-colors">
                       Feuillette les catalogues en ligne ou commande ta copie papier.
                     </p>
                   </div>
@@ -1339,86 +1339,92 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
   if (baseRoute === '/scrapbookeusespassionnees/') {
     return (
       <div className="bg-white text-[#1A2B2E]">
-        <section className="border-b border-[#E5D4D3] bg-gradient-to-b from-[#E5D4D3]/35 to-[#F8FAFA]">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <p className="text-xs font-medium uppercase tracking-wider text-[#007580]">
+        <section className="border-b border-[#E5D4D3] bg-gradient-to-b from-[#E5D4D3]/40 via-[#FAF1D1]/25 to-white">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 lg:py-14 space-y-8">
+            <div className="text-center max-w-3xl mx-auto space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#0095A9]">
                 Communauté francophone · Les Scrapbookeuses passionnées
               </p>
-              <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold italic tracking-tight text-[#007580] text-balance">
                 Joindre Les Scrapbookeuses passionnées!
               </h1>
-              <p className="text-base text-[#526669] leading-relaxed">
-                La trousse de démarrage reste la meilleure offre chez Stampin’ Up! : que ce soit pour économiser sur ton propre matériel ou développer ton activité créative, tu décides de ton rythme.
-              </p>
-              <div className="flex flex-wrap gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => go('/contact/')}
-                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-white bg-[#007580] hover:bg-[#0095A9] rounded-lg transition-colors cursor-pointer"
-                >
-                  Discuter de l’adhésion avec Andrée
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
             </div>
 
-            <div className="lg:col-span-5 bg-white border border-[#E5D4D3] rounded-2xl p-6 space-y-4">
-              <p className="text-xs font-medium uppercase tracking-wider text-[#007580]">
-                Trousse de base · Offre permanente
-              </p>
-              <div className="flex items-baseline gap-3">
-                <span className="text-4xl font-semibold tabular-nums text-[#1A2B2E]">135 $</span>
-                <span className="text-sm text-[#526669]">
-                  pour choisir <strong className="text-[#007580]">170 $ de produits</strong>
-                </span>
+            {/* Photo rectangulaire de l'équipe juste sous le titre pour bien voir chaque membre */}
+            <figure className="max-w-4xl mx-auto rounded-2xl overflow-hidden border-2 border-[#E3B9B3] bg-white shadow-sm flex flex-col">
+              <img
+                src={SITE_IMAGES.montebelloRetreat2026}
+                alt="Photo souvenir de notre weekend à Montebello en septembre 2026 avec Les Scrapbookeuses passionnées"
+                referrerPolicy="no-referrer"
+                className="w-full h-auto max-h-[540px] object-cover object-top"
+              />
+              <figcaption className="px-5 py-3 text-xs text-[#526669] bg-[#FAF1D1]/40 border-t border-[#E5D4D3] text-center">
+                Photo souvenir de notre weekend à Montebello en septembre 2026.
+              </figcaption>
+            </figure>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
+              <div className="lg:col-span-7 space-y-4">
+                <p className="text-base sm:text-lg text-[#526669] leading-relaxed">
+                  La trousse de démarrage reste la meilleure offre chez Stampin’ Up! : que ce soit pour économiser sur ton propre matériel ou développer ton activité créative, tu décides de ton rythme.
+                </p>
+                <div className="flex flex-wrap gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => go('/contact/')}
+                    className="inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base font-medium text-white bg-[#007580] hover:bg-[#0095A9] rounded-xl transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <span>Discuter de l’adhésion avec Andrée</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </button>
+                </div>
               </div>
-              <ul className="space-y-2 text-sm text-[#526669] border-t border-[#E5D4D3] pt-4">
-                <li className="flex items-start gap-2">
-                  <Check className="w-4 h-4 text-[#007580] shrink-0 mt-0.5" />
-                  <span>Fournitures d’affaires offertes + carte de bienvenue faite main</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Check className="w-4 h-4 text-[#007580] shrink-0 mt-0.5" />
-                  <span>Rabais membre de 20 % sur tes achats suivants</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Check className="w-4 h-4 text-[#007580] shrink-0 mt-0.5" />
-                  <span>Aucune obligation de vendre ni de faire des ateliers</span>
-                </li>
-              </ul>
+
+              <div className="lg:col-span-5 bg-white border border-[#E3B9B3] rounded-2xl p-6 space-y-4 shadow-2xs">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#007580]">
+                  Trousse de base · Offre permanente
+                </p>
+                <div className="flex items-baseline gap-3">
+                  <span className="text-4xl font-bold tabular-nums text-[#007580]">135 $</span>
+                  <span className="text-sm text-[#526669]">
+                    pour choisir <strong className="text-[#007580]">170 $ de produits</strong>
+                  </span>
+                </div>
+                <ul className="space-y-2 text-sm text-[#526669] border-t border-[#E5D4D3] pt-4">
+                  <li className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-[#007580] shrink-0 mt-0.5" />
+                    <span>Fournitures d’affaires offertes + carte de bienvenue faite main</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-[#007580] shrink-0 mt-0.5" />
+                    <span>Rabais membre de 20 % sur tes achats suivants</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-[#007580] shrink-0 mt-0.5" />
+                    <span>Aucune obligation de vendre ni de faire des ateliers</span>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-10">
-          <figure className="max-w-3xl mx-auto rounded-2xl overflow-hidden border border-[#E5D4D3] bg-[#E5D4D3]/20 flex flex-col">
-            <img
-              src={SITE_IMAGES.montebelloRetreat2026}
-              alt="Photo souvenir de notre weekend à Montebello en septembre 2026 avec Les Scrapbookeuses passionnées"
-              referrerPolicy="no-referrer"
-              className="w-full max-h-[480px] object-cover object-top"
-            />
-            <figcaption className="px-5 py-3 text-xs text-[#526669] border-t border-[#E5D4D3] text-center">
-              Photo souvenir de notre weekend à Montebello en septembre 2026.
-            </figcaption>
-          </figure>
-
+        <section className="max-w-5xl mx-auto px-4 sm:px-6 py-12 lg:py-14">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="border border-[#E5D4D3] rounded-2xl p-6 space-y-3 bg-white">
+            <div className="border-t-[3px] border-[#0095A9] bg-gradient-to-b from-[#7CA7AD]/20 via-[#7CA7AD]/5 to-transparent rounded-t-xl p-6 space-y-3">
               <Users className="w-5 h-5 text-[#007580]" />
-              <h2 className="text-xl font-semibold">La force de notre communauté</h2>
+              <h2 className="text-xl font-bold text-[#007580]">La force de notre communauté</h2>
               <ul className="space-y-2 text-sm text-[#526669]">
                 <li>• Groupe Facebook privé et entraide bienveillante</li>
                 <li>• Défi créatif mensuel avec tirages et programme de reconnaissance</li>
-                <li>• Soirées créatives trimestrielles et rencontres mensuelles (Projet mystère & tutoriel exclusif)</li>
+                <li>• Soirées créatives trimestrielles et rencontres mensuelles (Projet mystère &amp; tutoriel exclusif)</li>
                 <li>• Week-ends mémorables en équipe (comme notre retraite à Montebello)</li>
               </ul>
             </div>
 
-            <div className="bg-gradient-to-br from-[#E5D4D3]/45 to-[#FAF1D1]/45 border border-[#E5D4D3] rounded-2xl p-6 space-y-3">
+            <div className="border-t-[3px] border-[#E3B9B3] bg-gradient-to-b from-[#FAF1D1]/70 via-[#E5D4D3]/20 to-transparent rounded-t-xl p-6 space-y-3">
               <Sparkles className="w-5 h-5 text-[#007580]" />
-              <h2 className="text-xl font-semibold">Même si tu débutes complètement</h2>
+              <h2 className="text-xl font-bold text-[#007580]">Même si tu débutes complètement</h2>
               <p className="text-sm text-[#526669] leading-relaxed">
                 Je suis là pour te montrer les bases de l’art du papier et de l’étampage afin de t’aider à démarrer du bon pied. Tu n’es jamais seule ni laissée à toi-même, et tu accèdes aussi à mes formations vidéo.
               </p>
@@ -1443,7 +1449,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-14 space-y-8">
         <div className="space-y-2">
           <p className="text-xs font-medium uppercase tracking-wider text-[#007580]">
-            URL canonique conservée : /a-propos/ (301 depuis /a-propos-de-moi/)
+            Démonstratrice indépendante Stampin’ Up! · Depuis 2013
           </p>
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1A2B2E]">
             À propos d’Andrée Catudal
@@ -1512,7 +1518,7 @@ export const CorePages: React.FC<CorePagesProps> = ({ route, onNavigate }) => {
             />
           </div>
           <p className="text-xs font-medium uppercase tracking-wider text-[#007580]">
-            URL conservée : /contact/
+            Parlons de tes projets créatifs
           </p>
           <h1 className="text-3xl font-semibold tracking-tight text-[#1A2B2E]">
             Me contacter

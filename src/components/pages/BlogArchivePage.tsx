@@ -96,40 +96,69 @@ export const BlogArchivePage: React.FC<BlogArchivePageProps> = ({ onNavigate }) 
   const startItem = filteredPosts.length === 0 ? 0 : (safePage - 1) * POSTS_PER_PAGE + 1;
   const endItem = Math.min(safePage * POSTS_PER_PAGE, filteredPosts.length);
 
+  const creativeLetters = [
+    { char: 'c', color: 'text-[#00626B]' },
+    { char: 'r', color: 'text-[#007580]' },
+    { char: 'é', color: 'text-[#008696]' },
+    { char: 'a', color: 'text-[#0095A9]' },
+    { char: 't', color: 'text-[#3999A6]' },
+    { char: 'i', color: 'text-[#5C939A]' },
+    { char: 'f', color: 'text-[#007580]' },
+  ];
+
   return (
-    <div className="bg-white text-[#1A2B2E]">
-      {/* Header & Instant Filters */}
-      <section className="border-b border-[#E5D4D3] bg-gradient-to-b from-[#E5D4D3]/30 to-[#F8FAFA]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-6">
+    <div className="bg-[#FAF1D1]/40 text-[#1A2B2E] min-h-screen">
+      {/* Header Rose Poudré chaleureux & Filtres instantanés */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#E3B9B3]/75 via-[#E5D4D3]/85 to-[#FAF1D1]/55 text-[#1A2B2E] border-b-2 border-[#E3B9B3]">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 360 220"
+          fill="none"
+          className="pointer-events-none absolute right-0 top-0 h-full w-auto opacity-35 hidden sm:block"
+        >
+          <path d="M240 28 L243 37 L252 40 L243 43 L240 52 L237 43 L228 40 L237 37 Z" fill="#007580" />
+          <path d="M300 54 L302 60 L308 62 L302 64 L300 70 L298 64 L292 62 L298 60 Z" fill="#FFFFFF" />
+          <path d="M135 162 C190 162, 225 122, 280 122 C315 122, 338 135, 360 129" stroke="#007580" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M150 176 C205 176, 240 136, 295 136 C325 136, 345 147, 360 143" stroke="#FFFFFF" strokeWidth="1.75" strokeLinecap="round" />
+        </svg>
+
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-11 sm:py-13 space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
-              <p className="text-xs font-medium uppercase tracking-wider text-[#007580]">
-                Blog créatif · Tutoriels & Projets
+            <div className="space-y-2.5 max-w-2xl">
+              <p className="inline-flex items-center px-3 py-1 rounded-md bg-white/85 border border-[#E3B9B3] text-xs font-semibold uppercase tracking-wider text-[#007580]">
+                Blog créatif · Tutoriels &amp; Projets
               </p>
-              <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1A2B2E]">
-                Le Blog créatif
+              <h1 className="text-4xl sm:text-5xl font-bold italic tracking-tight text-[#1A2B2E] leading-[1.08]">
+                Le Blog{' '}
+                <span aria-label="créatif" className="inline-flex pr-1">
+                  {creativeLetters.map((item, idx) => (
+                    <span key={idx} aria-hidden="true" className={item.color}>
+                      {item.char}
+                    </span>
+                  ))}
+                </span>
               </h1>
-              <p className="text-sm sm:text-base text-[#526669]">
+              <p className="text-sm sm:text-base text-[#1A2B2E]/80">
                 {ALL_POSTS.length} {ALL_POSTS.length > 1 ? 'publications' : 'publication'} — cartes, tutoriels vidéo, techniques Stampin’ Up! et blog hops classés par thème.
               </p>
             </div>
 
             {/* Search Input */}
             <div className="relative w-full md:w-72">
-              <Search className="w-4 h-4 text-[#526669] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#007580] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
-                placeholder="Rechercher un article, un slug..."
+                placeholder="Rechercher un article, un thème..."
                 aria-label="Rechercher un article du blog"
-                className="w-full pl-10 pr-3.5 py-2 text-sm bg-white border border-[#DADADA] rounded-lg focus:outline-none focus:border-[#007580]"
+                className="w-full pl-10 pr-3.5 py-2.5 text-sm text-[#1A2B2E] placeholder:text-[#526669] bg-white border border-[#E3B9B3] rounded-xl shadow-xs focus:outline-none focus:border-[#007580]"
               />
             </div>
           </div>
 
           {/* Interactive Filter Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filtrer par catégorie">
               {categories.map((cat) => {
                 const active = selectedCategory === cat;
@@ -138,10 +167,10 @@ export const BlogArchivePage: React.FC<BlogArchivePageProps> = ({ onNavigate }) 
                     key={cat}
                     type="button"
                     onClick={() => handleSelectCategory(cat)}
-                    className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                       active
-                        ? 'bg-[#007580] text-white'
-                        : 'bg-white text-[#526669] border border-[#DADADA] hover:text-[#1A2B2E]'
+                        ? 'bg-[#007580] text-white shadow-xs'
+                        : 'bg-white/85 text-[#1A2B2E] border border-[#E3B9B3] hover:bg-white hover:border-[#007580] hover:text-[#007580]'
                     }`}
                   >
                     {cat}
@@ -150,7 +179,7 @@ export const BlogArchivePage: React.FC<BlogArchivePageProps> = ({ onNavigate }) 
               })}
             </div>
 
-            <p className="text-xs text-[#526669] tabular-nums">
+            <p className="text-xs font-semibold text-[#007580] tabular-nums">
               {filteredPosts.length} {filteredPosts.length > 1 ? 'résultats' : 'résultat'}
             </p>
           </div>
@@ -160,7 +189,7 @@ export const BlogArchivePage: React.FC<BlogArchivePageProps> = ({ onNavigate }) 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-12">
         {/* Featured Latest Post */}
         {featured && selectedCategory === 'Tous' && !searchQuery && safePage === 1 && (
-          <article className="bg-gradient-to-br from-[#E5D4D3]/35 via-[#F8FAFA] to-white border border-[#E5D4D3] rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <article className="bg-white border border-[#E3B9B3] rounded-2xl p-6 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5">
               <div
                 className="aspect-[4/3] rounded-xl overflow-hidden border border-[#DADADA] bg-white flex items-center justify-center"
@@ -230,9 +259,9 @@ export const BlogArchivePage: React.FC<BlogArchivePageProps> = ({ onNavigate }) 
           </article>
         )}
 
-        {/* 3-Column Post Grid (Clean White Surfaces, Zero Pill Sandwiches) */}
+        {/* 3-Column Post Grid (Crisp White Cards Popping on Rose Pâle Canvas) */}
         {filteredPosts.length === 0 ? (
-          <div className="border border-[#DADADA] rounded-2xl p-10 text-center space-y-3">
+          <div className="bg-white border border-[#E3B9B3] rounded-2xl p-10 text-center space-y-3 shadow-xs">
             <p className="text-base font-medium text-[#1A2B2E]">
               Aucun article ne correspond à ta recherche.
             </p>
@@ -262,7 +291,7 @@ export const BlogArchivePage: React.FC<BlogArchivePageProps> = ({ onNavigate }) 
                 return (
                   <article
                     key={post.slug}
-                    className="group bg-white border border-[#DADADA] rounded-xl overflow-hidden flex flex-col justify-between hover:border-[#007580] transition-colors"
+                    className="group bg-white border border-[#E3B9B3]/75 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#007580] hover:-translate-y-0.5 transition-all duration-200"
                   >
                     <div>
                       {/* Photographic Card Cover with Resilient Gradient Fallback */}
@@ -406,7 +435,7 @@ export const BlogArchivePage: React.FC<BlogArchivePageProps> = ({ onNavigate }) 
         )}
 
         {/* Inline Mid-Archive Lead Magnet */}
-        <section className="bg-gradient-to-r from-[#E5D4D3]/45 via-[#FAF1D1]/45 to-[#E5D4D3]/30 border border-[#E5D4D3] rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <section className="bg-gradient-to-r from-[#FAF1D1] via-[#FAF1D1]/85 to-white border border-[#E3B9B3] rounded-2xl p-6 sm:p-8 shadow-xs flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="space-y-1 max-w-xl">
             <p className="text-xs font-medium uppercase tracking-wider text-[#007580]">
               Ne manque aucun tutoriel

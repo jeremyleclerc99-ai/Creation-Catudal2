@@ -173,8 +173,6 @@ const OneSheetWonderShowcase: React.FC<{ onGo: (route: RouteSlug) => void }> = (
               <span className="font-medium text-[#007580]">Cours · Noël · Saisons · Techniques · Vidéos</span>
               <span aria-hidden="true">·</span>
               <span>14 novembre 2026</span>
-              <span aria-hidden="true">·</span>
-              <span className="font-mono">URL conservée : /one-sheet-wonder-murmure-des-bois/</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1A2B2E]">
