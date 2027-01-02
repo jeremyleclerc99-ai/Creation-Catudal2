@@ -220,6 +220,7 @@ export function withBase(assetPath: string): string {
 }
 
 export const SITE_IMAGES = {
+  siteIcon: withBase('/assets/aistudio/ACA_icone__1__d961cedc.png'),
   andreePortrait: withBase('/assets/aistudio/20230522_150609-copie_31f714cf.jpg'),
   andreeAbout: withBase('/assets/aistudio/cef07d91-57de-4eae-b3aa-5f15a0cc3371_f7842d27.jpg'),
   andreeContact: withBase('/assets/aistudio/ef2f6226-af09-4b00-aec0-632b23c5e946-e1791819404700_292b4f0a.jpg'),

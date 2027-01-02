@@ -9,7 +9,7 @@ import { SinglePostPage } from './components/pages/SinglePostPage';
 import { CorePages } from './components/pages/CorePages';
 import { StrategyBlueprintView } from './components/StrategyBlueprintView';
 import { ALL_POSTS, normalizeSlug } from './data/posts';
-import type { RouteSlug } from './data/siteArchitecture';
+import { SITE_IMAGES, type RouteSlug } from './data/siteArchitecture';
 
 const CORE_PAGE_ROUTES = new Set<string>([
   '/la-boutique/',
@@ -252,6 +252,11 @@ export default function App() {
 
           {workspaceMode === 'prototype' && (
             <div className="flex items-center gap-2 text-xs text-white/80 overflow-x-auto">
+              <img
+                src={SITE_IMAGES.siteIcon}
+                alt="Icône Création Catudal"
+                className="w-4 h-4 rounded-full object-contain shrink-0 bg-white"
+              />
               <span className="text-white/50 hidden sm:inline">URL simulée :</span>
               <select
                 aria-label="Naviguer vers une URL préservée"
